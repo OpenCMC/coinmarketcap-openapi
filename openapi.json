@@ -7,12 +7,12 @@
     "contact": {
       "email": "api@coinmarketcap.com"
     },
-    "termsOfService": "https://coinmarketcap.com/terms/"
+    "termsOfService": "https://coinmarketcap.com/legal/terms/"
   },
   "tags": [
     {
       "name": "Cryptocurrency",
-      "description": "##### Endpoints for cryptocurrency data. This category includes 19 endpoints:\n- [/v1/cryptocurrency/map](/pro-api-reference/cryptocurrency#cryptocurrency-id-map) - Cryptocurrency ID Map\n- [/v3/cryptocurrency/listings/latest](/pro-api-reference/cryptocurrency#listings-latest) - Listings Latest\n- [/v1/cryptocurrency/listings/new](/pro-api-reference/cryptocurrency#listings-new) - Listings New\n- [/v1/cryptocurrency/listings/historical](/pro-api-reference/cryptocurrency#listings-historical) - Listings Historical\n- [/v3/cryptocurrency/quotes/latest](/pro-api-reference/cryptocurrency#quotes-latest) - Quotes Latest\n- [/v3/cryptocurrency/quotes/historical](/pro-api-reference/cryptocurrency#quotes-historical) - Quotes Historical\n- [/v2/cryptocurrency/ohlcv/latest](/pro-api-reference/cryptocurrency#ohlcv-latest) - OHLCV Latest\n- [/v5/cryptocurrency/ohlcv/historical](/pro-api-reference/cryptocurrency#ohlcv-historical) - OHLCV Historical\n- [/v2/cryptocurrency/market-pairs/latest](/pro-api-reference/cryptocurrency#market-pairs-latest) - Market Pairs Latest\n- [/v2/cryptocurrency/price-performance-stats/latest](/pro-api-reference/cryptocurrency#price-performance-stats) - Price Performance Stats\n- [/v2/cryptocurrency/info](/pro-api-reference/cryptocurrency#metadata) - Metadata\n- [/v1/cryptocurrency/trending/latest](/pro-api-reference/cryptocurrency#trending-latest) - Trending Latest\n- [/v1/cryptocurrency/trending/gainers-losers](/pro-api-reference/cryptocurrency#trending-gainers-losers) - Trending Gainers & Losers\n- [/v1/cryptocurrency/trending/most-visited](/pro-api-reference/cryptocurrency#trending-most-visited) - Trending Most Visited\n- [/v2/simple/price](/pro-api-reference/cryptocurrency#simple-price) - Simple Price\n- [/v1/cryptocurrency/categories](/pro-api-reference/cryptocurrency#categories) - Categories\n- [/v1/cryptocurrency/category](/pro-api-reference/cryptocurrency#category) - Category\n- [/v1/cryptocurrency/airdrops](/pro-api-reference/cryptocurrency#airdrops) - Airdrops\n- [/v1/cryptocurrency/airdrop](/pro-api-reference/cryptocurrency#airdrop) - Airdrop"
+      "description": "##### Endpoints for cryptocurrency data. This category includes 22 endpoints:\n- [/v1/cryptocurrency/map](/pro-api-reference/cryptocurrency#cryptocurrency-id-map) - Cryptocurrency ID Map\n- [/v3/cryptocurrency/listings/latest](/pro-api-reference/cryptocurrency#listings-latest) - Listings Latest\n- [/v1/cryptocurrency/listings/new](/pro-api-reference/cryptocurrency#listings-new) - Listings New\n- [/v1/cryptocurrency/listings/historical](/pro-api-reference/cryptocurrency#listings-historical) - Listings Historical\n- [/v3/cryptocurrency/quotes/latest](/pro-api-reference/cryptocurrency#quotes-latest) - Quotes Latest\n- [/v3/cryptocurrency/quotes/historical](/pro-api-reference/cryptocurrency#quotes-historical) - Quotes Historical\n- [/v2/cryptocurrency/ohlcv/latest](/pro-api-reference/cryptocurrency#ohlcv-latest) - OHLCV Latest\n- [/v5/cryptocurrency/ohlcv/historical](/pro-api-reference/cryptocurrency#ohlcv-historical) - OHLCV Historical\n- [/v2/cryptocurrency/market-pairs/latest](/pro-api-reference/cryptocurrency#market-pairs-latest) - Market Pairs Latest\n- [/v2/cryptocurrency/price-performance-stats/latest](/pro-api-reference/cryptocurrency#price-performance-stats) - Price Performance Stats\n- [/v2/cryptocurrency/info](/pro-api-reference/cryptocurrency#metadata) - Metadata\n- [/v1/cryptocurrency/trending/latest](/pro-api-reference/cryptocurrency#trending-latest) - Trending Latest\n- [/v1/cryptocurrency/trending/gainers-losers](/pro-api-reference/cryptocurrency#trending-gainers-losers) - Trending Gainers & Losers\n- [/v1/cryptocurrency/trending/most-visited](/pro-api-reference/cryptocurrency#trending-most-visited) - Trending Most Visited\n- [/v2/simple/price](/pro-api-reference/cryptocurrency#simple-price) - Simple Price\n- [/v1/cryptocurrency/categories](/pro-api-reference/cryptocurrency#categories) - Categories\n- [/v1/cryptocurrency/category](/pro-api-reference/cryptocurrency#category) - Category\n- [/v1/cryptocurrency/airdrops](/pro-api-reference/cryptocurrency#airdrops) - Airdrops\n- [/v1/cryptocurrency/airdrop](/pro-api-reference/cryptocurrency#airdrop) - Airdrop\n- [/v5/cryptocurrency/token-unlocks/list](/pro-api-reference/cryptocurrency#token-unlocks-list) - Token Unlocks List\n- [/v5/cryptocurrency/token-unlocks/latest](/pro-api-reference/cryptocurrency#token-unlocks-latest) - Token Unlocks Latest\n- [/v5/cryptocurrency/token-unlocks/allocations](/pro-api-reference/cryptocurrency#token-unlock-allocations) - Token Unlock Allocations"
     },
     {
       "name": "Exchange",
@@ -395,7 +395,7 @@
       "get": {
         "tags": ["Cryptocurrency"],
         "summary": "Listings Latest",
-        "description": "Returns a paginated list of all active cryptocurrencies with latest market data. The default \"market_cap\" sort returns cryptocurrency in order of CoinMarketCap's market cap rank (as outlined in [our methodology](https://coinmarketcap.com/methodology/)) but you may configure this call to order by another market ranking field. Use the \"convert\" option to return market values in multiple fiat and cryptocurrency conversions in the same call.\n\n\nYou may sort against any of the following:  \n**market_cap**: CoinMarketCap's market cap rank as outlined in [our methodology](https://coinmarketcap.com/methodology/).  \n**market_cap_strict**: A strict market cap sort (latest trade price x circulating supply).  \n**name**: The cryptocurrency name.  \n**symbol**: The cryptocurrency symbol.  \n**date_added**: Date cryptocurrency was added to the system.  \n**price**: latest average trade price across markets.  \n**circulating_supply**: approximate number of coins currently in circulation.  \n**total_supply**: approximate total amount of coins in existence right now (minus any coins that have been verifiably burned).  \n**max_supply**: our best approximation of the maximum amount of coins that will ever exist in the lifetime of the currency.  \n**num_market_pairs**: number of market pairs across all exchanges trading each currency.  \n**market_cap_by_total_supply_strict**: market cap by total supply.  \n**volume_24h**: rolling 24 hour adjusted trading volume.  \n**volume_7d**: rolling 24 hour adjusted trading volume.  \n**volume_30d**: rolling 24 hour adjusted trading volume.  \n**percent_change_1h**: 1 hour trading price percentage change for each currency.  \n**percent_change_24h**: 24 hour trading price percentage change for each currency.  \n**percent_change_7d**: 7 day trading price percentage change for each currency.  \n\n  **This endpoint is available on the following [API plans](https://coinmarketcap.com/api/pricing/):**\n  - Basic\n  - Builder\n  - Startup\n  - Growth\n  - Professional\n  - Enterprise\n\n<Callout type=\"tip\" title=\"Available with no API key\">Call this endpoint keyless - no API key, no signup. Prefix the path with `/public-api`: `https://pro-api.coinmarketcap.com/public-api/v3/cryptocurrency/listings/latest`. See the [Keyless Public API](https://coinmarketcap.com/api/documentation/pro-api-reference/keyless-public-api) for the full list, rate limits, and examples.</Callout>\n\n**Cache / Update frequency:** Every 15 seconds.  \n**Plan credit use:** 1 call credit per 250 cryptocurrencies returned (rounded up) and 1 call credit per \\`convert\\` option beyond the first.\n**CMC equivalent pages:** Our latest cryptocurrency listing and ranking pages like [coinmarketcap.com/all/views/all/](https://coinmarketcap.com/all/views/all/), [coinmarketcap.com/tokens/](https://coinmarketcap.com/tokens/), [coinmarketcap.com/gainers-losers/](https://coinmarketcap.com/gainers-losers/), [coinmarketcap.com/new/](https://coinmarketcap.com/new/).     \n  \n***NOTE:** Use this endpoint if you need a sorted and paginated list of all cryptocurrencies. If you want to query for market data on a few specific cryptocurrencies use `/v3/cryptocurrency/quotes/latest` which is optimized for that purpose. The response data between these endpoints is otherwise the same.* ",
+        "description": "Returns a paginated list of all active cryptocurrencies with latest market data. The default \"market_cap\" sort returns cryptocurrency in order of CoinMarketCap's market cap rank (as outlined in [our methodology](https://coinmarketcap.com/methodology/)) but you may configure this call to order by another market ranking field. Use the \"convert\" option to return market values in multiple fiat and cryptocurrency conversions in the same call.\n\n\nYou may sort against any of the following:  \n**market_cap**: CoinMarketCap's market cap rank as outlined in [our methodology](https://coinmarketcap.com/methodology/).  \n**market_cap_strict**: A strict market cap sort (latest trade price x circulating supply).  \n**name**: The cryptocurrency name.  \n**symbol**: The cryptocurrency symbol.  \n**date_added**: Date cryptocurrency was added to the system.  \n**price**: latest average trade price across markets.  \n**circulating_supply**: approximate number of coins currently in circulation.  \n**total_supply**: approximate total amount of coins in existence right now (minus any coins that have been verifiably burned).  \n**max_supply**: our best approximation of the maximum amount of coins that will ever exist in the lifetime of the currency.  \n**num_market_pairs**: number of market pairs across all exchanges trading each currency.  \n**market_cap_by_total_supply_strict**: market cap by total supply.  \n**volume_24h**: rolling 24 hour adjusted trading volume.  \n**volume_7d**: rolling 24 hour adjusted trading volume.  \n**volume_30d**: rolling 24 hour adjusted trading volume.  \n**percent_change_1h**: 1 hour trading price percentage change for each currency.  \n**percent_change_24h**: 24 hour trading price percentage change for each currency.  \n**percent_change_7d**: 7 day trading price percentage change for each currency.  \n\n  **This endpoint is available on the following [API plans](https://coinmarketcap.com/api/pricing/):**\n  - Basic\n  - Builder\n  - Startup\n  - Growth\n  - Professional\n  - Enterprise\n\n<Callout type=\"tip\" title=\"Available with no API key\">Call this endpoint keyless - no API key, no signup. Prefix the path with `/public-api`: `https://pro-api.coinmarketcap.com/public-api/v3/cryptocurrency/listings/latest`. See the [Keyless Public API](https://coinmarketcap.com/api/documentation/pro-api-reference/keyless-public-api) for the full list, rate limits, and examples.</Callout>\n\n**Cache / Update frequency:** Every 5 seconds for the top 500 cryptocurrencies (`cmc_rank` 1 to 500), and every 15 seconds for the others.  \n**Plan credit use:** 1 call credit per 250 cryptocurrencies returned (rounded up) and 1 call credit per \\`convert\\` option beyond the first.\n**CMC equivalent pages:** Our latest cryptocurrency listing and ranking pages like [coinmarketcap.com/all/views/all/](https://coinmarketcap.com/all/views/all/), [coinmarketcap.com/tokens/](https://coinmarketcap.com/tokens/), [coinmarketcap.com/gainers-losers/](https://coinmarketcap.com/gainers-losers/), [coinmarketcap.com/new/](https://coinmarketcap.com/new/).     \n  \n***NOTE:** Use this endpoint if you need a sorted and paginated list of all cryptocurrencies. If you want to query for market data on a few specific cryptocurrencies use `/v3/cryptocurrency/quotes/latest` which is optimized for that purpose. The response data between these endpoints is otherwise the same.* ",
         "operationId": "getV3CryptocurrencyListingsLatest",
         "x-keyless": true,
         "parameters": [
@@ -878,7 +878,7 @@
       "get": {
         "summary": "Listings New",
         "operationId": "getV1CryptocurrencyListingsNew",
-        "description": "Returns a paginated list of most recently added cryptocurrencies.\n\n\n  **This endpoint is available on the following [API plans](https://coinmarketcap.com/api/pricing/):**\n  - Startup\n  - Growth\n  - Professional\n  - Enterprise\n\n**Cache / Update frequency:** Every 15 seconds for quotes. Newly added cryptocurrencies usually appear in the list within 10 minutes.  \n**Plan credit use:** 1 call credit per 250 cryptocurrencies returned (rounded up) and 1 call credit per `convert` option beyond the first.  \n**CMC equivalent pages:** Our \"new\" cryptocurrency page [coinmarketcap.com/new/](https://coinmarketcap.com/new)\n  \n***NOTE:** Use this endpoint if you need a sorted and paginated list of all recently added cryptocurrencies.* ",
+        "description": "Returns a paginated list of most recently added cryptocurrencies.\n\n\n  **This endpoint is available on the following [API plans](https://coinmarketcap.com/api/pricing/):**\n  - Startup\n  - Growth\n  - Professional\n  - Enterprise\n\n**Cache / Update frequency:** Every 5 seconds for the quotes of the top 500 cryptocurrencies (`cmc_rank` 1 to 500), and every 15 seconds for the others. Newly added cryptocurrencies usually appear in the list within 10 minutes.  \n**Plan credit use:** 1 call credit per 250 cryptocurrencies returned (rounded up) and 1 call credit per `convert` option beyond the first.  \n**CMC equivalent pages:** Our \"new\" cryptocurrency page [coinmarketcap.com/new/](https://coinmarketcap.com/new)\n  \n***NOTE:** Use this endpoint if you need a sorted and paginated list of all recently added cryptocurrencies.* ",
         "parameters": [
           {
             "description": "Optionally offset the start (1-based index) of the paginated list of items to return.",
@@ -1171,7 +1171,7 @@
       "get": {
         "tags": ["Cryptocurrency"],
         "summary": "Quotes Latest",
-        "description": "Returns the latest market quote for 1 or more cryptocurrencies. Use the \"convert\" option to return market values in multiple fiat and cryptocurrency conversions in the same call.\n\n**Please note**: This documentation relates to our updated V3 endpoint, which may be incompatible with our V2 versions. Documentation for deprecated endpoints can be found [the deprecated section](/pro-api-reference/deprecated).\n\n\n**This endpoint is available on the following [API plans](https://coinmarketcap.com/api/pricing/):**\n- Basic\n- Startup\n- Builder\n- Growth\n- Professional\n- Enterprise\n\n<Callout type=\"tip\" title=\"Available with no API key\">Call this endpoint keyless - no API key, no signup. Prefix the path with `/public-api`: `https://pro-api.coinmarketcap.com/public-api/v3/cryptocurrency/quotes/latest`. See the [Keyless Public API](https://coinmarketcap.com/api/documentation/pro-api-reference/keyless-public-api) for the full list, rate limits, and examples.</Callout>\n\n**Cache / Update frequency:** Every 15 to 25 seconds.  \n**Plan credit use:** 1 call credit per 250 cryptocurrencies returned (rounded up) and 1 call credit per \\`convert\\` option beyond the first.  \n**CMC equivalent pages:** Latest market data pages for specific cryptocurrencies like [coinmarketcap.com/currencies/bitcoin/](https://coinmarketcap.com/currencies/bitcoin/).  \n   \n***NOTE:** Use this endpoint to request the latest quote for specific cryptocurrencies. If you need to request all cryptocurrencies use `/v3/cryptocurrency/listings/latest` which is optimized for that purpose. The response data between these endpoints is otherwise the same.*",
+        "description": "Returns the latest market quote for 1 or more cryptocurrencies. Use the \"convert\" option to return market values in multiple fiat and cryptocurrency conversions in the same call.\n\n**Please note**: This documentation relates to our updated V3 endpoint, which may be incompatible with our V2 versions. Documentation for deprecated endpoints can be found [the deprecated section](/pro-api-reference/deprecated).\n\n\n**This endpoint is available on the following [API plans](https://coinmarketcap.com/api/pricing/):**\n- Basic\n- Startup\n- Builder\n- Growth\n- Professional\n- Enterprise\n\n<Callout type=\"tip\" title=\"Available with no API key\">Call this endpoint keyless - no API key, no signup. Prefix the path with `/public-api`: `https://pro-api.coinmarketcap.com/public-api/v3/cryptocurrency/quotes/latest`. See the [Keyless Public API](https://coinmarketcap.com/api/documentation/pro-api-reference/keyless-public-api) for the full list, rate limits, and examples.</Callout>\n\n**Cache / Update frequency:** Every 5 seconds for the top 500 cryptocurrencies (`cmc_rank` 1 to 500), and every 15 seconds for the others.  \n**Plan credit use:** 1 call credit per 250 cryptocurrencies returned (rounded up) and 1 call credit per \\`convert\\` option beyond the first.  \n**CMC equivalent pages:** Latest market data pages for specific cryptocurrencies like [coinmarketcap.com/currencies/bitcoin/](https://coinmarketcap.com/currencies/bitcoin/).  \n   \n***NOTE:** Use this endpoint to request the latest quote for specific cryptocurrencies. If you need to request all cryptocurrencies use `/v3/cryptocurrency/listings/latest` which is optimized for that purpose. The response data between these endpoints is otherwise the same.*",
         "operationId": "getV3CryptocurrencyQuotesLatest",
         "x-keyless": true,
         "parameters": [
@@ -1449,7 +1449,7 @@
       "get": {
         "summary": "OHLCV Latest",
         "operationId": "getV2CryptocurrencyOhlcvLatest",
-        "description": "Returns the latest OHLCV (Open, High, Low, Close, Volume) market values for one or more cryptocurrencies for the current UTC day. Since the current UTC day is still active these values are updated frequently. You can find the final calculated OHLCV values for the last completed UTC day along with all historic days using /cryptocurrency/ohlcv/historical. \n\n**Please note**: This documentation relates to our updated V2 endpoint, which may be incompatible with our V1 versions. Documentation for deprecated endpoints can be found [the deprecated section](/pro-api-reference/deprecated).\n\n\n  **This endpoint is available on the following [API plans](https://coinmarketcap.com/api/pricing/):**\n  - ~~Basic~~\n  - ~~Builder~~\n  - Startup\n  - Growth\n  - Professional\n  - Enterprise\n\n  **Cache / Update frequency:** Every 15 to 25 seconds for `close`, and every 5 to 7 minutes for `open`, `high`, `low`, and `volume`. Additional OHLCV intervals and 1 minute updates will be available in the future.  \n  **Plan credit use:** 1 call credit per 250 OHLCV values returned (rounded up) and 1 call credit per `convert` option beyond the first.  \n  **CMC equivalent pages:** No equivalent, this data is only available via API.",
+        "description": "Returns the latest OHLCV (Open, High, Low, Close, Volume) market values for one or more cryptocurrencies for the current UTC day. Since the current UTC day is still active these values are updated frequently. You can find the final calculated OHLCV values for the last completed UTC day along with all historic days using /cryptocurrency/ohlcv/historical. \n\n**Please note**: This documentation relates to our updated V2 endpoint, which may be incompatible with our V1 versions. Documentation for deprecated endpoints can be found [the deprecated section](/pro-api-reference/deprecated).\n\n\n  **This endpoint is available on the following [API plans](https://coinmarketcap.com/api/pricing/):**\n  - ~~Basic~~\n  - ~~Builder~~\n  - Startup\n  - Growth\n  - Professional\n  - Enterprise\n\n  **Cache / Update frequency:** For `close`, every 5 seconds for the top 500 cryptocurrencies (`cmc_rank` 1 to 500) and every 15 seconds for the others. Every 5 to 7 minutes for `open`, `high`, `low`, and `volume`. Additional OHLCV intervals and 1 minute updates will be available in the future.  \n  **Plan credit use:** 1 call credit per 250 OHLCV values returned (rounded up) and 1 call credit per `convert` option beyond the first.  \n  **CMC equivalent pages:** No equivalent, this data is only available via API.",
         "parameters": [
           {
             "description": "One or more comma-separated cryptocurrency CoinMarketCap IDs. Example: 1,2",
@@ -1566,7 +1566,7 @@
       "get": {
         "summary": "OHLCV Historical",
         "operationId": "getV5CryptocurrencyOhlcvHistorical",
-        "description": "Returns historical OHLCV (open, high, low, close, volume) candles for one cryptocurrency, together with the market cap and the times of the high and the low in each candle. Each candle is a compact row of 10 values instead of a nested object, so long histories stay small and load straight into charting and analysis tools.\n\nCompared with the deprecated [/v2/cryptocurrency/ohlcv/historical](/pro-api-reference/deprecated#ohlcv-historical-v2-deprecated), this endpoint:\n\n- returns one cryptocurrency per request, by `id` or `slug`, in one currency set with `convert_id`.\n- uses the interval names `15m`, `1h`, `4h`, `1d`, `1w` and `1M`. `1w` is a calendar week starting on Monday and `1M` is a calendar month.\n- uses `time_start` and `count` when you send `time_start`, `time_end` and `count` together, instead of working out `count` from the time range.\n- rejects parameters it does not support, such as `symbol`, `convert`, `time_period` and `skip_invalid`, with a `400` error instead of ignoring them.\n\n**Candle rows**\n\n`data` is an array of candles, oldest first. Each candle is an array of 10 values in this fixed order, so read the values by position:\n\n| Index | Field | Type | Description |\n| --- | --- | --- | --- |\n| 0 | `openPrice` | number | Open price: the first price in the period. |\n| 1 | `highPrice` | number | High price: the highest price in the period. |\n| 2 | `lowPrice` | number | Low price: the lowest price in the period. |\n| 3 | `closePrice` | number | Close price: the last price in the period. |\n| 4 | `volume` | number | Trading volume in the period. |\n| 5 | `marketcap` | number | Market cap at the close of the period. |\n| 6 | `openTime` | string | Start of the period (ISO 8601, UTC). |\n| 7 | `highTime` | string | Time of the high price (ISO 8601, UTC). |\n| 8 | `lowTime` | string | Time of the low price (ISO 8601, UTC). |\n| 9 | `closeTime` | string | End of the period (ISO 8601, UTC), for example `2025-01-02T23:59:59.999Z`. |\n\nPrices, volume and market cap are in the currency set by `convert_id`. A value that is not available is returned as `null` in its position. Periods with no data, future periods and the period that is still open are left out, so a request with no data returns an empty `data` array.\n\n**Time window**\n\n`time_start` and `time_end` are inclusive, and both are rounded down to the start of their interval period in UTC. The window depends on which parameters you send:\n\n- `time_start` and `time_end`: every period in the range, up to 10000 periods.\n- `time_start` and `count`: `count` periods starting at `time_start`.\n- `time_end` and `count`: `count` periods ending with the period that contains `time_end`.\n- `time_start`, `time_end` and `count`: `count` periods starting at `time_start`. `time_end` must still be a valid timestamp, but it does not change the window.\n- Neither `time_start` nor `time_end`: the `count` most recent completed periods.\n\n`count` defaults to 10 when you do not send both `time_start` and `time_end`.\n\n  **This endpoint is available on the following [API plans](https://coinmarketcap.com/api/pricing/):**\n  - ~~Basic~~\n  - ~~Builder~~\n  - Startup (intraday: 1 month, daily: from 2010)\n  - Growth (intraday: 3 months, daily: from 2010)\n  - Professional (intraday: 12 months, daily: from 2010)\n  - Enterprise (intraday: from 2010, daily: from 2010)\n\n**Note:** Intraday = `15m`, `1h` and `4h` intervals, Daily = `1d`, `1w` and `1M` intervals\n\n**Cache / Update frequency:** Each candle is returned once its period has closed.  \n**Plan credit use:** 1 call credit per 100 candles returned (rounded up). A request that returns no candles costs 0 credits.  \n**CMC equivalent pages:** Our historical cryptocurrency data pages like [coinmarketcap.com/currencies/bitcoin/historical-data/](https://coinmarketcap.com/currencies/bitcoin/historical-data/).",
+        "description": "Returns historical OHLCV (open, high, low, close, volume) candles for one cryptocurrency, together with the market cap and the times of the high and the low in each candle. Each candle is a compact row of 10 values instead of a nested object, so long histories stay small and load straight into charting and analysis tools.\n\n**Candle rows**\n\n`data` is an array of candles, oldest first. Each candle is an array of 10 values in this fixed order, so read the values by position:\n\n| Index | Field | Type | Description |\n| --- | --- | --- | --- |\n| 0 | `openPrice` | number | Open price: the first price in the period. |\n| 1 | `highPrice` | number | High price: the highest price in the period. |\n| 2 | `lowPrice` | number | Low price: the lowest price in the period. |\n| 3 | `closePrice` | number | Close price: the last price in the period. |\n| 4 | `volume` | number | Trading volume in the period for `1d`, `1w` and `1M`. For `1m`, `15m`, `1h` and `4h`, the rolling 24-hour volume at the close of the period. |\n| 5 | `marketcap` | number | Market cap at the close of the period. |\n| 6 | `openTime` | string | Start of the period (ISO 8601, UTC). |\n| 7 | `highTime` | string | Time of the high price, to the minute (ISO 8601, UTC). `null` for `1m`. |\n| 8 | `lowTime` | string | Time of the low price, to the minute (ISO 8601, UTC). `null` for `1m`. |\n| 9 | `closeTime` | string | End of the period (ISO 8601, UTC), for example `2025-01-02T23:59:59.999Z`. |\n\nPrices, volume and market cap are in the currency set by `convert_id`. A value that is not available is returned as `null` in its position. Periods with no data, future periods and the period that is still open are left out, so a request with no data returns an empty `data` array.\n\n**Time window**\n\n`time_start` and `time_end` are inclusive, and both are rounded down to the start of their interval period in UTC. The window depends on which parameters you send:\n\n- `time_start` and `time_end`: every period in the range, up to 10000 periods.\n- `time_start` and `count`: `count` periods starting at `time_start`.\n- `time_end` and `count`: `count` periods ending with the period that contains `time_end`.\n- `time_start`, `time_end` and `count`: `count` periods starting at `time_start`. `time_end` must still be a valid timestamp, but it does not change the window.\n- Neither `time_start` nor `time_end`: the `count` most recent completed periods.\n\n`count` defaults to 10 when you do not send both `time_start` and `time_end`.\n\n  **This endpoint is available on the following [API plans](https://coinmarketcap.com/api/pricing/):**\n  - ~~Basic~~\n  - ~~Builder~~\n  - Startup (intraday: 1 month, daily: from 2010)\n  - Growth (intraday: 3 months, daily: from 2010)\n  - Professional (intraday: 12 months, daily: from 2010)\n  - Enterprise (1m: from 2024, 15m-4h: from 2010, daily: from 2010)\n\n**Note:**\n\n- Intraday = `1m`, `15m`, `1h` and `4h` intervals, Daily = `1d`, `1w` and `1M` intervals.\n- `1m` history starts at 2024-01-09 14:45 UTC.\n- For `1m`, `highTime` and `lowTime` are `null`.\n\n**Cache / Update frequency:** Each candle is returned once its period has closed. A `1m` candle appears about 20 seconds after its minute ends: to poll the latest one, request `count=2` and use the newest row.  \n**Plan credit use:** 1 call credit per 100 candles returned (rounded up). A request that returns no candles costs 0 credits.  \n**CMC equivalent pages:** Our historical cryptocurrency data pages like [coinmarketcap.com/currencies/bitcoin/historical-data/](https://coinmarketcap.com/currencies/bitcoin/historical-data/).",
         "parameters": [
           {
             "name": "id",
@@ -1591,10 +1591,11 @@
             "name": "interval",
             "in": "query",
             "required": true,
-            "description": "Candle period. `15m`, `1h` and `4h` start on UTC quarter-hours, hours and 4-hour blocks, `1d` on UTC days, `1w` on Mondays at 00:00 UTC, and `1M` on the first day of each month at 00:00 UTC. Values are case-sensitive: `1M` is a month, and `1m` is not accepted.",
+            "description": "Candle period. `1m` starts on UTC minutes, `15m`, `1h` and `4h` on UTC quarter-hours, hours and 4-hour blocks, `1d` on UTC days, `1w` on Mondays at 00:00 UTC, and `1M` on the first day of each month at 00:00 UTC. Values are case-sensitive: `1m` is a minute and `1M` is a month.",
             "schema": {
               "type": "string",
               "enum": [
+                "1m",
                 "15m",
                 "1h",
                 "4h",
@@ -2591,7 +2592,7 @@
         "summary": "Simple Price",
         "operationId": "getV2SimplePrice",
         "x-keyless": true,
-        "description": "Returns a lightweight latest price for one or more cryptocurrencies, with optional inline market cap, 24h volume, 24h change, and freshness timestamp. It is a slimmed-down alternative to [/v3/cryptocurrency/quotes/latest](/pro-api-reference/cryptocurrency#quotes-latest), optimized for the single most common question - \"what is X worth right now\" - without returning the full `quote` object.\n\nYou can look assets up by `id`, `slug`, or `symbol`, and at least one of those is required. The endpoint deliberately does not return supply, rank, market pairs, or descriptive metadata; for any of those, use [/v3/cryptocurrency/quotes/latest](/pro-api-reference/cryptocurrency#quotes-latest) or [/v2/cryptocurrency/info](/pro-api-reference/cryptocurrency#metadata) instead.\n\n  **This endpoint is available on the following [API plans](https://coinmarketcap.com/api/pricing/):**\n  - Basic\n  - Builder\n  - Startup\n  - Growth\n  - Professional\n  - Enterprise\n\n<Callout type=\"tip\" title=\"Available with no API key\">Call this endpoint keyless - no API key, no signup. Prefix the path with `/public-api`: `https://pro-api.coinmarketcap.com/public-api/v2/simple/price`. See the [Keyless Public API](https://coinmarketcap.com/api/documentation/pro-api-reference/keyless-public-api) for the full list, rate limits, and examples.</Callout>\n\n**Cache / Update frequency:** Every 15 to 25 seconds.  \n**Plan credit use:** 1 call credit per 250 cryptocurrencies returned (rounded up), plus 1 credit per `convert` / `convert_id` option beyond the first. The `include_*` flags do not add credits.",
+        "description": "Returns a lightweight latest price for one or more cryptocurrencies, with optional inline market cap, 24h volume, 24h change, and freshness timestamp. It is a slimmed-down alternative to [/v3/cryptocurrency/quotes/latest](/pro-api-reference/cryptocurrency#quotes-latest), optimized for the single most common question - \"what is X worth right now\" - without returning the full `quote` object.\n\nYou can look assets up by `id`, `slug`, or `symbol`, and at least one of those is required. The endpoint deliberately does not return supply, rank, market pairs, or descriptive metadata; for any of those, use [/v3/cryptocurrency/quotes/latest](/pro-api-reference/cryptocurrency#quotes-latest) or [/v2/cryptocurrency/info](/pro-api-reference/cryptocurrency#metadata) instead.\n\n  **This endpoint is available on the following [API plans](https://coinmarketcap.com/api/pricing/):**\n  - Basic\n  - Builder\n  - Startup\n  - Growth\n  - Professional\n  - Enterprise\n\n<Callout type=\"tip\" title=\"Available with no API key\">Call this endpoint keyless - no API key, no signup. Prefix the path with `/public-api`: `https://pro-api.coinmarketcap.com/public-api/v2/simple/price`. See the [Keyless Public API](https://coinmarketcap.com/api/documentation/pro-api-reference/keyless-public-api) for the full list, rate limits, and examples.</Callout>\n\n**Cache / Update frequency:** Every 5 seconds for the top 500 cryptocurrencies (`cmc_rank` 1 to 500), and every 15 seconds for the others.  \n**Plan credit use:** 1 call credit per 250 cryptocurrencies returned (rounded up), plus 1 credit per `convert` / `convert_id` option beyond the first. The `include_*` flags do not add credits.",
         "parameters": [
           {
             "name": "id",
@@ -2955,7 +2956,7 @@
         "summary": "Category",
         "operationId": "getV1CryptocurrencyCategory",
         "x-keyless": true,
-        "description": "Returns information about a single coin category available on CoinMarketCap. Includes a paginated list of the cryptocurrency quotes and metadata for the category.\n\n  **This endpoint is available on the following [API plans](https://coinmarketcap.com/api/pricing/):**\n  - Basic\n  - Builder\n  - Startup\n  - Growth\n  - Professional\n  - Enterprise\n\n<Callout type=\"tip\" title=\"Available with no API key\">Call this endpoint keyless - no API key, no signup. Prefix the path with `/public-api`: `https://pro-api.coinmarketcap.com/public-api/v1/cryptocurrency/category`. See the [Keyless Public API](https://coinmarketcap.com/api/documentation/pro-api-reference/keyless-public-api) for the full list, rate limits, and examples.</Callout>\n\n**Cache / Update frequency:** Every 15 seconds for cryptocurrency quotes, and every 5 to 15 minutes for category statistics.  \n**Plan credit use:** 1 call credit per 250 cryptocurrencies returned (rounded up) and 1 call credit per `convert` option beyond the first.  \n**CMC equivalent pages:** Our Cryptocurrency Category page [coinmarketcap.com/cryptocurrency-category/](https://coinmarketcap.com/cryptocurrency-category/).",
+        "description": "Returns information about a single coin category available on CoinMarketCap. Includes a paginated list of the cryptocurrency quotes and metadata for the category.\n\n  **This endpoint is available on the following [API plans](https://coinmarketcap.com/api/pricing/):**\n  - Basic\n  - Builder\n  - Startup\n  - Growth\n  - Professional\n  - Enterprise\n\n<Callout type=\"tip\" title=\"Available with no API key\">Call this endpoint keyless - no API key, no signup. Prefix the path with `/public-api`: `https://pro-api.coinmarketcap.com/public-api/v1/cryptocurrency/category`. See the [Keyless Public API](https://coinmarketcap.com/api/documentation/pro-api-reference/keyless-public-api) for the full list, rate limits, and examples.</Callout>\n\n**Cache / Update frequency:** For cryptocurrency quotes, every 5 seconds for the top 500 cryptocurrencies (`cmc_rank` 1 to 500) and every 15 seconds for the others. Every 5 to 15 minutes for category statistics.  \n**Plan credit use:** 1 call credit per 250 cryptocurrencies returned (rounded up) and 1 call credit per `convert` option beyond the first.  \n**CMC equivalent pages:** Our Cryptocurrency Category page [coinmarketcap.com/cryptocurrency-category/](https://coinmarketcap.com/cryptocurrency-category/).",
         "parameters": [
           {
             "description": "The Category ID. This can be found using the Categories API.",
@@ -3279,6 +3280,361 @@
                 "schema": {
                   "$ref": "#/components/schemas/HTTP_Status_500_Error_Object"
                 }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v5/cryptocurrency/token-unlocks/list": {
+      "get": {
+        "summary": "Token Unlocks List",
+        "operationId": "getV5CryptocurrencyTokenUnlocksList",
+        "description": "Returns a paginated list of every active cryptocurrency with a token unlock (vesting) schedule that CoinMarketCap tracks. Each coin shows how much of its max supply is unlocked, still locked and not covered by the schedule, and the date, size and value of its next unlock. This is the table on the [CoinMarketCap Token Unlocks page](https://coinmarketcap.com/token-unlocks/). When you call it without any filters, it returns coins sorted by their next unlock date, soonest first.\n\nBy default, the list leaves out coins whose next unlock is a small unlock and coins with no upcoming unlock, like the website with its **Small Unlocks** toggle switched off. Pass `include_small_unlocks=true` to include them. `total_size` counts the coins after this filter.\n\nEvery `*_amount` field is a number of tokens, and every `*_percentage` field is percentage points of the coin's max supply (`41.8721` means 41.8721%). Prices and values are in `quotes[]`, one entry per convert currency: `unlocked_market_cap` is `price` × `unlocked_amount`, and `next_unlock_value` is `price` × `next_unlock.amount`.\n\nTo look up specific coins without paging or sorting, including inactive coins, use [/v5/cryptocurrency/token-unlocks/latest](/pro-api-reference/cryptocurrency#token-unlocks-latest). For how each coin's supply is split between holder groups, use [/v5/cryptocurrency/token-unlocks/allocations](/pro-api-reference/cryptocurrency#token-unlock-allocations).\n\n  **This endpoint is available on the following [API plans](https://coinmarketcap.com/api/pricing/):**\n  - Startup\n  - Growth\n  - Professional\n  - Enterprise\n\n**Cache / Update frequency:** Every 60 seconds or faster. `schedule_last_updated` shows when CoinMarketCap last updated a coin's unlock schedule.  \n**Plan credit use:** 1 call credit per 100 cryptocurrencies returned (rounded up), plus 1 credit per `convert` / `convert_id` option beyond the first.  \n**CMC equivalent page:** [coinmarketcap.com/token-unlocks/](https://coinmarketcap.com/token-unlocks/)",
+        "parameters": [
+          {
+            "name": "crypto_id",
+            "in": "query",
+            "description": "Optionally filter to one or more comma-separated CoinMarketCap cryptocurrency IDs. Example: `37456,29370`. Cannot be combined with `crypto_slug` or `symbol`.",
+            "schema": { "type": "string", "pattern": "^\\d+(?:,\\d+)*$", "example": "37456,29370" }
+          },
+          {
+            "name": "crypto_slug",
+            "in": "query",
+            "description": "Alternatively filter by comma-separated cryptocurrency slugs. Example: `openledger,ta-da`. Cannot be combined with `crypto_id` or `symbol`.",
+            "schema": {
+              "type": "string",
+              "pattern": "^[0-9a-z-]+(?:,[0-9a-z-]+)*$",
+              "example": "openledger,ta-da"
+            }
+          },
+          {
+            "name": "symbol",
+            "in": "query",
+            "description": "Alternatively filter by comma-separated cryptocurrency symbols. Example: `OPEN,TADA`. Cannot be combined with `crypto_id` or `crypto_slug`.",
+            "schema": {
+              "type": "string",
+              "pattern": "^[0-9A-Za-z$@\\-]+(?:,[0-9A-Za-z$@\\-]+)*$",
+              "example": "OPEN,TADA"
+            }
+          },
+          {
+            "name": "skip_invalid",
+            "in": "query",
+            "description": "Pass `true` to skip identifiers that don't exist or have no token unlock schedule, and still return the valid ones. When `false`, any such identifier fails the request with `4001`.",
+            "schema": { "type": "boolean", "default": false }
+          },
+          {
+            "name": "include_small_unlocks",
+            "in": "query",
+            "description": "Pass `true` to include coins whose next unlock is a small unlock and coins with no upcoming unlock. By default they are left out, like the website's **Small Unlocks** toggle switched off, and `next_unlock` is the coin's next unlock that isn't small.",
+            "schema": { "type": "boolean", "default": false }
+          },
+          {
+            "name": "sort",
+            "in": "query",
+            "description": "Field to sort the list by. When sorting by `next_unlock_date`, coins with no upcoming unlock come last.",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "next_unlock_date",
+                "unlocked_percentage",
+                "next_unlock_amount_percentage",
+                "cmc_rank"
+              ],
+              "default": "next_unlock_date"
+            }
+          },
+          {
+            "name": "sort_dir",
+            "in": "query",
+            "description": "Direction to order against the `sort` field.",
+            "schema": { "type": "string", "enum": ["asc", "desc"], "default": "asc" }
+          },
+          {
+            "name": "start",
+            "in": "query",
+            "description": "Optionally offset the start (1-based index) of the paginated list of items to return.",
+            "schema": { "type": "integer", "minimum": 1, "default": 1 }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "description": "Optionally specify the number of results to return. Use with `start` to page through the list.",
+            "schema": { "type": "integer", "minimum": 1, "maximum": 250, "default": 100 }
+          },
+          {
+            "name": "convert",
+            "in": "query",
+            "description": "Optionally calculate prices and values in up to 120 fiat or cryptocurrency conversions at once by passing a comma-separated list of symbols. Example: `EUR,BTC`. Each conversion beyond the first costs 1 additional call credit and is returned as its own entry in `quotes[]`. Cannot be used with `convert_id`. Defaults to USD when both are omitted.",
+            "schema": {
+              "type": "string",
+              "pattern": "^[0-9A-Za-z$@\\-]+(?:,[0-9A-Za-z$@\\-]+)*$",
+              "default": "USD",
+              "example": "USD"
+            }
+          },
+          {
+            "name": "convert_id",
+            "in": "query",
+            "description": "Same as `convert`, but by CoinMarketCap currency ID instead of symbol. Example: `convert_id=2781`. Cannot be used with `convert`. Defaults to `2781` (USD) when both are omitted.",
+            "schema": { "type": "string", "pattern": "^\\d+(?:,\\d+)*$", "example": "2781" }
+          }
+        ],
+        "tags": ["Cryptocurrency"],
+        "responses": {
+          "200": {
+            "description": "Successful",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/Token_Unlocks_List_-_Response_Model" }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/HTTP_Status_400_Error_Object" }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/HTTP_Status_401_Error_Object" }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/HTTP_Status_403_Error_Object" }
+              }
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/HTTP_Status_429_Error_Object" }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/HTTP_Status_500_Error_Object" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v5/cryptocurrency/token-unlocks/latest": {
+      "get": {
+        "summary": "Token Unlocks Latest",
+        "operationId": "getV5CryptocurrencyTokenUnlocksLatest",
+        "description": "Returns the current token unlock state of the cryptocurrencies you pass by `crypto_id`, `crypto_slug` or `symbol`: unlocked, locked and untracked supply, the unlocked market cap, the next unlock, and whether the project reported the schedule itself. This is the summary at the top of the **Token Unlocks** tab on a coin page. Each coin is the same object that [/v5/cryptocurrency/token-unlocks/list](/pro-api-reference/cryptocurrency#token-unlocks-list) returns, in the order you requested, without paging or sorting. Inactive coins are returned too. You can pass up to 100 identifiers per request.\n\nBy default `next_unlock` skips small unlocks: it is the coin's next unlock that isn't small, or `null` if there is none, for example after vesting has finished. Pass `include_small_unlocks=true` to get the very next unlock, small or not. This setting never leaves a coin out.\n\nEvery `*_amount` field is a number of tokens, and every `*_percentage` field is percentage points of the coin's max supply. Prices and values are in `quotes[]`, one entry per convert currency.\n\n  **This endpoint is available on the following [API plans](https://coinmarketcap.com/api/pricing/):**\n  - Startup\n  - Growth\n  - Professional\n  - Enterprise\n\n**Cache / Update frequency:** Every 60 seconds or faster. `schedule_last_updated` shows when CoinMarketCap last updated a coin's unlock schedule.  \n**Plan credit use:** 1 call credit per 100 cryptocurrencies returned (rounded up), plus 1 credit per `convert` / `convert_id` option beyond the first.  \n**CMC equivalent page:** the summary on a coin page's Token Unlocks tab, e.g. [coinmarketcap.com/currencies/arbitrum/#token_unlocks](https://coinmarketcap.com/currencies/arbitrum/#token_unlocks)",
+        "parameters": [
+          {
+            "name": "crypto_id",
+            "in": "query",
+            "description": "One or more comma-separated CoinMarketCap cryptocurrency IDs. Example: `11841,20947`. One of `crypto_id`, `crypto_slug` or `symbol` is required, and only one of them can be used per request.",
+            "schema": { "type": "string", "pattern": "^\\d+(?:,\\d+)*$", "example": "11841,20947" }
+          },
+          {
+            "name": "crypto_slug",
+            "in": "query",
+            "description": "Alternatively pass one or more comma-separated cryptocurrency slugs. Example: `arbitrum,sui`.",
+            "schema": {
+              "type": "string",
+              "pattern": "^[0-9a-z-]+(?:,[0-9a-z-]+)*$",
+              "example": "arbitrum,sui"
+            }
+          },
+          {
+            "name": "symbol",
+            "in": "query",
+            "description": "Alternatively pass one or more comma-separated cryptocurrency symbols. Example: `ARB,SUI`.",
+            "schema": {
+              "type": "string",
+              "pattern": "^[0-9A-Za-z$@\\-]+(?:,[0-9A-Za-z$@\\-]+)*$",
+              "example": "ARB,SUI"
+            }
+          },
+          {
+            "name": "skip_invalid",
+            "in": "query",
+            "description": "Pass `true` to skip identifiers that don't exist or have no token unlock schedule, and still return the valid ones. When `false`, any such identifier fails the request with `4001`.",
+            "schema": { "type": "boolean", "default": false }
+          },
+          {
+            "name": "include_small_unlocks",
+            "in": "query",
+            "description": "Pass `true` to make `next_unlock` the coin's very next unlock, small or not. By default it skips small unlocks.",
+            "schema": { "type": "boolean", "default": false }
+          },
+          {
+            "name": "convert",
+            "in": "query",
+            "description": "Optionally calculate prices and values in up to 120 fiat or cryptocurrency conversions at once by passing a comma-separated list of symbols. Example: `EUR,BTC`. Each conversion beyond the first costs 1 additional call credit and is returned as its own entry in `quotes[]`. Cannot be used with `convert_id`. Defaults to USD when both are omitted.",
+            "schema": {
+              "type": "string",
+              "pattern": "^[0-9A-Za-z$@\\-]+(?:,[0-9A-Za-z$@\\-]+)*$",
+              "default": "USD",
+              "example": "USD"
+            }
+          },
+          {
+            "name": "convert_id",
+            "in": "query",
+            "description": "Same as `convert`, but by CoinMarketCap currency ID instead of symbol. Example: `convert_id=2781`. Cannot be used with `convert`. Defaults to `2781` (USD) when both are omitted.",
+            "schema": { "type": "string", "pattern": "^\\d+(?:,\\d+)*$", "example": "2781" }
+          }
+        ],
+        "tags": ["Cryptocurrency"],
+        "responses": {
+          "200": {
+            "description": "Successful",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/Token_Unlocks_Latest_-_Response_Model" }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/HTTP_Status_400_Error_Object" }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/HTTP_Status_401_Error_Object" }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/HTTP_Status_403_Error_Object" }
+              }
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/HTTP_Status_429_Error_Object" }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/HTTP_Status_500_Error_Object" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v5/cryptocurrency/token-unlocks/allocations": {
+      "get": {
+        "summary": "Token Unlock Allocations",
+        "operationId": "getV5CryptocurrencyTokenUnlocksAllocations",
+        "description": "Returns how each cryptocurrency's supply is split between its allocations, for example Investors, Team or Treasury, and how much of each allocation has unlocked so far. This is the **Allocation** chart on a coin page's Token Unlocks tab. Coins are returned in the order you requested and allocations in the project's own order. You can pass up to 100 identifiers per request.\n\n`total_percentage` and `unlocked_percentage` are percentage points of the coin's max supply, so they match the project's published tokenomics. `unlock_progress` is the exception: it is the share of the allocation's own total that has unlocked, so `100` means the allocation is fully vested. Allocation names are the project's own labels and are not normalised across projects. The totals always count every unlock, small ones included.\n\nThis endpoint returns no prices, so it takes no `convert` or `convert_id`. For the next unlock and its value, use [/v5/cryptocurrency/token-unlocks/latest](/pro-api-reference/cryptocurrency#token-unlocks-latest).\n\n  **This endpoint is available on the following [API plans](https://coinmarketcap.com/api/pricing/):**\n  - Startup\n  - Growth\n  - Professional\n  - Enterprise\n\n**Cache / Update frequency:** Every 60 seconds or faster. `schedule_last_updated` shows when CoinMarketCap last updated a coin's unlock schedule.  \n**Plan credit use:** 1 call credit per 100 cryptocurrencies returned (rounded up).  \n**CMC equivalent page:** the Allocation chart on a coin page's Token Unlocks tab, e.g. [coinmarketcap.com/currencies/arbitrum/#token_unlocks](https://coinmarketcap.com/currencies/arbitrum/#token_unlocks)",
+        "parameters": [
+          {
+            "name": "crypto_id",
+            "in": "query",
+            "description": "One or more comma-separated CoinMarketCap cryptocurrency IDs. Example: `11841,20947`. One of `crypto_id`, `crypto_slug` or `symbol` is required, and only one of them can be used per request.",
+            "schema": { "type": "string", "pattern": "^\\d+(?:,\\d+)*$", "example": "11841,20947" }
+          },
+          {
+            "name": "crypto_slug",
+            "in": "query",
+            "description": "Alternatively pass one or more comma-separated cryptocurrency slugs. Example: `arbitrum,sui`.",
+            "schema": {
+              "type": "string",
+              "pattern": "^[0-9a-z-]+(?:,[0-9a-z-]+)*$",
+              "example": "arbitrum,sui"
+            }
+          },
+          {
+            "name": "symbol",
+            "in": "query",
+            "description": "Alternatively pass one or more comma-separated cryptocurrency symbols. Example: `ARB,SUI`.",
+            "schema": {
+              "type": "string",
+              "pattern": "^[0-9A-Za-z$@\\-]+(?:,[0-9A-Za-z$@\\-]+)*$",
+              "example": "ARB,SUI"
+            }
+          },
+          {
+            "name": "skip_invalid",
+            "in": "query",
+            "description": "Pass `true` to skip identifiers that don't exist or have no token unlock schedule, and still return the valid ones. When `false`, any such identifier fails the request with `4001`.",
+            "schema": { "type": "boolean", "default": false }
+          }
+        ],
+        "tags": ["Cryptocurrency"],
+        "responses": {
+          "200": {
+            "description": "Successful",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/Token_Unlock_Allocations_-_Response_Model" }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/HTTP_Status_400_Error_Object" }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/HTTP_Status_401_Error_Object" }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/HTTP_Status_403_Error_Object" }
+              }
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/HTTP_Status_429_Error_Object" }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/HTTP_Status_500_Error_Object" }
               }
             }
           }
@@ -3786,7 +4142,7 @@
       "get": {
         "summary": "Listings Latest",
         "operationId": "getV1ExchangeListingsLatest",
-        "description": "Returns a paginated list of all cryptocurrency exchanges including the latest aggregate market data for each exchange. Use the \"convert\" option to return market values in multiple fiat and cryptocurrency conversions in the same call.\n\n**This endpoint is available on the following [API plans](https://coinmarketcap.com/api/pricing/):**\n  - ~~Basic~~\n  - ~~Builder~~\n  - ~~Startup~~\n  - Growth\n  - Professional\n  - Enterprise\n\n**Cache / Update frequency:** Every 1 minute.\n**Plan credit use:** 1 call credit per 250 exchanges returned (rounded up) and 1 call credit per `convert` option beyond the first.\n**CMC equivalent pages:** Our latest exchange listing and ranking pages like [coinmarketcap.com/rankings/exchanges/](https://coinmarketcap.com/rankings/exchanges/).\n\n***NOTE:** Use this endpoint if you need a sorted and paginated list of exchanges. If you want to query for market data on a few specific exchanges use /v1/exchange/quotes/latest which is optimized for that purpose. The response data between these endpoints is otherwise the same.*\n\n*“exchange_score\" will be deprecated on 4 November 2024.*\n\n*After this date, the \"exchange_score\" field return null from these endpoints. We encourage users to review and update their implementations accordingly to avoid any disruptions.*",
+        "description": "Returns a paginated list of all cryptocurrency exchanges including the latest aggregate market data for each exchange. Use the \"convert\" option to return market values in multiple fiat and cryptocurrency conversions in the same call.\n\n**This endpoint is available on the following [API plans](https://coinmarketcap.com/api/pricing/):**\n  - ~~Basic~~\n  - ~~Builder~~\n  - ~~Startup~~\n  - Growth\n  - Professional\n  - Enterprise\n\n**Cache / Update frequency:** Every 1 minute. When `convert` or `convert_id` is a cryptocurrency, its conversion rate updates every 5 seconds for the top 500 cryptocurrencies (`cmc_rank` 1 to 500) and every 15 seconds for the others.\n**Plan credit use:** 1 call credit per 250 exchanges returned (rounded up) and 1 call credit per `convert` option beyond the first.\n**CMC equivalent pages:** Our latest exchange listing and ranking pages like [coinmarketcap.com/rankings/exchanges/](https://coinmarketcap.com/rankings/exchanges/).\n\n***NOTE:** Use this endpoint if you need a sorted and paginated list of exchanges. If you want to query for market data on a few specific exchanges use /v1/exchange/quotes/latest which is optimized for that purpose. The response data between these endpoints is otherwise the same.*\n\n*“exchange_score\" will be deprecated on 4 November 2024.*\n\n*After this date, the \"exchange_score\" field return null from these endpoints. We encourage users to review and update their implementations accordingly to avoid any disruptions.*",
         "parameters": [
           {
             "description": "Optionally offset the start (1-based index) of the paginated list of items to return.",
@@ -3947,7 +4303,7 @@
       "get": {
         "summary": "Quotes Latest",
         "operationId": "getV1ExchangeQuotesLatest",
-        "description": "Returns the latest aggregate market data for 1 or more exchanges. Use the \"convert\" option to return market values in multiple fiat and cryptocurrency conversions in the same call.\n\n**This endpoint is available on the following [API plans](https://coinmarketcap.com/api/pricing/):**\n- ~~Basic~~\n- ~~Builder~~\n- ~~Startup~~\n- Growth\n- Professional\n- Enterprise\n\n**Cache / Update frequency:** Every 60 seconds.\n**Plan credit use:** 1 call credit per 250 exchanges returned (rounded up) and 1 call credit per `convert` option beyond the first.\n**CMC equivalent pages:** Latest market data summary for specific exchanges like [coinmarketcap.com/rankings/exchanges/](https://coinmarketcap.com/rankings/exchanges/).\n\n***NOTE:** “exchange_score\" will be deprecated on 4 November 2024.*\n\n*After this date, the \"exchange_score\" field return null from these endpoints. We encourage users to review and update their implementations accordingly to avoid any disruptions.*",
+        "description": "Returns the latest aggregate market data for 1 or more exchanges. Use the \"convert\" option to return market values in multiple fiat and cryptocurrency conversions in the same call.\n\n**This endpoint is available on the following [API plans](https://coinmarketcap.com/api/pricing/):**\n- ~~Basic~~\n- ~~Builder~~\n- ~~Startup~~\n- Growth\n- Professional\n- Enterprise\n\n**Cache / Update frequency:** Every 60 seconds. When `convert` or `convert_id` is a cryptocurrency, its conversion rate updates every 5 seconds for the top 500 cryptocurrencies (`cmc_rank` 1 to 500) and every 15 seconds for the others.\n**Plan credit use:** 1 call credit per 250 exchanges returned (rounded up) and 1 call credit per `convert` option beyond the first.\n**CMC equivalent pages:** Latest market data summary for specific exchanges like [coinmarketcap.com/rankings/exchanges/](https://coinmarketcap.com/rankings/exchanges/).\n\n***NOTE:** “exchange_score\" will be deprecated on 4 November 2024.*\n\n*After this date, the \"exchange_score\" field return null from these endpoints. We encourage users to review and update their implementations accordingly to avoid any disruptions.*",
         "parameters": [
           {
             "description": "One or more comma-separated CoinMarketCap exchange IDs. Example: \"1,2\"",
@@ -4849,7 +5205,7 @@
       "get": {
         "summary": "Price Conversion v1 (deprecated)",
         "operationId": "getV1ToolsPriceconversion",
-        "description": "Convert an amount of one cryptocurrency or fiat currency into one or more different currencies utilizing the latest market rate for each currency. You may optionally pass a historical timestamp as `time` to convert values based on historical rates (as your API plan supports). \n  \n  \n**Technical Notes**\n- Latest market rate conversions are accurate to 1 minute of specificity. Historical conversions are accurate to 1 minute of specificity outside of non-USD fiat conversions which have 5 minute specificity. \n- You may reference a current list of all supported cryptocurrencies via the [cryptocurrency/map](/pro-api-reference/cryptocurrency#cryptocurrency-id-map) endpoint. This endpoint also returns the supported date ranges for historical conversions via the `first_historical_data` and `last_historical_data` properties.   \n- Conversions are supported in 93 different fiat currencies and 4 precious metals [as outlined here](/guides/standards-and-conventions). Historical fiat conversions are supported as far back as 2013-04-28.\n- A `last_updated` timestamp is included for both your source currency and each conversion currency. This is the timestamp of the closest market rate record referenced for each currency during the conversion.  \n\n**This endpoint is available on the following [API plans](https://coinmarketcap.com/api/pricing/):**\n- Basic (Latest market price conversions)\n- Builder (Latest market price conversions + 1 month historical)\n- Startup (Latest market price conversions + 1 month historical)\n- Growth (Latest market price conversions + 3 months historical)\n- Professional (Latest market price conversions + 12 months historical)\n- Enterprise (Latest market price conversions + up to 6 years historical)\n\n**Cache / Update frequency:** Every 60 seconds for the lastest cryptocurrency and fiat currency rates.    \n**Plan credit use:** 1 call credit per call and 1 call credit per `convert` option beyond the first.  \n**CMC equivalent pages:** Our cryptocurrency conversion page at [coinmarketcap.com/converter/](https://coinmarketcap.com/converter/).  ",
+        "description": "Convert an amount of one cryptocurrency or fiat currency into one or more different currencies utilizing the latest market rate for each currency. You may optionally pass a historical timestamp as `time` to convert values based on historical rates (as your API plan supports). \n  \n  \n**Technical Notes**\n- Latest market rate conversions are accurate to 1 minute of specificity. Historical conversions are accurate to 1 minute of specificity outside of non-USD fiat conversions which have 5 minute specificity. \n- You may reference a current list of all supported cryptocurrencies via the [cryptocurrency/map](/pro-api-reference/cryptocurrency#cryptocurrency-id-map) endpoint. This endpoint also returns the supported date ranges for historical conversions via the `first_historical_data` and `last_historical_data` properties.   \n- Conversions are supported in 93 different fiat currencies and 4 precious metals [as outlined here](/guides/standards-and-conventions). Historical fiat conversions are supported as far back as 2013-04-28.\n- A `last_updated` timestamp is included for both your source currency and each conversion currency. This is the timestamp of the closest market rate record referenced for each currency during the conversion.  \n\n**This endpoint is available on the following [API plans](https://coinmarketcap.com/api/pricing/):**\n- Basic (Latest market price conversions)\n- Builder (Latest market price conversions + 1 month historical)\n- Startup (Latest market price conversions + 1 month historical)\n- Growth (Latest market price conversions + 3 months historical)\n- Professional (Latest market price conversions + 12 months historical)\n- Enterprise (Latest market price conversions + up to 6 years historical)\n\n**Cache / Update frequency:** Every 5 seconds for the rates of the top 500 cryptocurrencies (`cmc_rank` 1 to 500), every 15 seconds for other cryptocurrencies, and every 60 seconds for fiat currency rates.    \n**Plan credit use:** 1 call credit per call and 1 call credit per `convert` option beyond the first.  \n**CMC equivalent pages:** Our cryptocurrency conversion page at [coinmarketcap.com/converter/](https://coinmarketcap.com/converter/).  ",
         "parameters": [
           {
             "description": "An amount of currency to convert. Example: 10.43",
@@ -4977,7 +5333,7 @@
         "summary": "Price Conversion v2",
         "operationId": "getV2ToolsPriceconversion",
         "x-keyless": true,
-        "description": "Convert an amount of one cryptocurrency or fiat currency into one or more different currencies utilizing the latest market rate for each currency. You may optionally pass a historical timestamp as `time` to convert values based on historical rates (as your API plan supports). \n  \n  **Please note**: This documentation relates to our updated V2 endpoint, which may be incompatible with our V1 versions. Documentation for deprecated endpoints can be found [the deprecated section](/pro-api-reference/deprecated).\n\n\n**Technical Notes**\n- Latest market rate conversions are accurate to 1 minute of specificity. Historical conversions are accurate to 1 minute of specificity outside of non-USD fiat conversions which have 5 minute specificity. \n- You may reference a current list of all supported cryptocurrencies via the [cryptocurrency/map](/pro-api-reference/cryptocurrency#cryptocurrency-id-map) endpoint. This endpoint also returns the supported date ranges for historical conversions via the `first_historical_data` and `last_historical_data` properties.   \n- Conversions are supported in 93 different fiat currencies and 4 precious metals [as outlined here](/guides/standards-and-conventions). Historical fiat conversions are supported as far back as 2013-04-28.\n- A `last_updated` timestamp is included for both your source currency and each conversion currency. This is the timestamp of the closest market rate record referenced for each currency during the conversion.  \n\n**This endpoint is available on the following [API plans](https://coinmarketcap.com/api/pricing/):**\n- Basic (Latest market price conversions)\n- Builder (Latest market price conversions + 1 month historical)\n- Startup (Latest market price conversions + 1 month historical)\n- Growth (Latest market price conversions + 3 months historical)\n- Professional (Latest market price conversions + 12 months historical)\n- Enterprise (Latest market price conversions + up to 6 years historical)\n\n<Callout type=\"tip\" title=\"Available with no API key\">Call this endpoint keyless - no API key, no signup. Prefix the path with `/public-api`: `https://pro-api.coinmarketcap.com/public-api/v2/tools/price-conversion`. See the [Keyless Public API](https://coinmarketcap.com/api/documentation/pro-api-reference/keyless-public-api) for the full list, rate limits, and examples.</Callout>\n\n**Cache / Update frequency:** Every 60 seconds for the lastest cryptocurrency and fiat currency rates.    \n**Plan credit use:** 1 call credit per call and 1 call credit per `convert` option beyond the first.  \n**CMC equivalent pages:** Our cryptocurrency conversion page at [coinmarketcap.com/converter/](https://coinmarketcap.com/converter/).  ",
+        "description": "Convert an amount of one cryptocurrency or fiat currency into one or more different currencies utilizing the latest market rate for each currency. You may optionally pass a historical timestamp as `time` to convert values based on historical rates (as your API plan supports). \n  \n  **Please note**: This documentation relates to our updated V2 endpoint, which may be incompatible with our V1 versions. Documentation for deprecated endpoints can be found [the deprecated section](/pro-api-reference/deprecated).\n\n\n**Technical Notes**\n- Latest market rate conversions are accurate to 1 minute of specificity. Historical conversions are accurate to 1 minute of specificity outside of non-USD fiat conversions which have 5 minute specificity. \n- You may reference a current list of all supported cryptocurrencies via the [cryptocurrency/map](/pro-api-reference/cryptocurrency#cryptocurrency-id-map) endpoint. This endpoint also returns the supported date ranges for historical conversions via the `first_historical_data` and `last_historical_data` properties.   \n- Conversions are supported in 93 different fiat currencies and 4 precious metals [as outlined here](/guides/standards-and-conventions). Historical fiat conversions are supported as far back as 2013-04-28.\n- A `last_updated` timestamp is included for both your source currency and each conversion currency. This is the timestamp of the closest market rate record referenced for each currency during the conversion.  \n\n**This endpoint is available on the following [API plans](https://coinmarketcap.com/api/pricing/):**\n- Basic (Latest market price conversions)\n- Builder (Latest market price conversions + 1 month historical)\n- Startup (Latest market price conversions + 1 month historical)\n- Growth (Latest market price conversions + 3 months historical)\n- Professional (Latest market price conversions + 12 months historical)\n- Enterprise (Latest market price conversions + up to 6 years historical)\n\n<Callout type=\"tip\" title=\"Available with no API key\">Call this endpoint keyless - no API key, no signup. Prefix the path with `/public-api`: `https://pro-api.coinmarketcap.com/public-api/v2/tools/price-conversion`. See the [Keyless Public API](https://coinmarketcap.com/api/documentation/pro-api-reference/keyless-public-api) for the full list, rate limits, and examples.</Callout>\n\n**Cache / Update frequency:** Every 5 seconds for the rates of the top 500 cryptocurrencies (`cmc_rank` 1 to 500), every 15 seconds for other cryptocurrencies, and every 60 seconds for fiat currency rates.    \n**Plan credit use:** 1 call credit per call and 1 call credit per `convert` option beyond the first.  \n**CMC equivalent pages:** Our cryptocurrency conversion page at [coinmarketcap.com/converter/](https://coinmarketcap.com/converter/).  ",
         "parameters": [
           {
             "description": "An amount of currency to convert. Example: 10.43",
@@ -5839,7 +6195,7 @@
       "get": {
         "summary": "Listings Latest v1 (deprecated)",
         "operationId": "getV1CryptocurrencyListingsLatest",
-        "description": "Returns a paginated list of all active cryptocurrencies with latest market data. The default \"market_cap\" sort returns cryptocurrency in order of CoinMarketCap's market cap rank (as outlined in [our methodology](https://coinmarketcap.com/methodology/)) but you may configure this call to order by another market ranking field. Use the \"convert\" option to return market values in multiple fiat and cryptocurrency conversions in the same call.\n\n\nYou may sort against any of the following:  \n**market_cap**: CoinMarketCap's market cap rank as outlined in [our methodology](https://coinmarketcap.com/methodology/).  \n**market_cap_strict**: A strict market cap sort (latest trade price x circulating supply).  \n**name**: The cryptocurrency name.  \n**symbol**: The cryptocurrency symbol.  \n**date_added**: Date cryptocurrency was added to the system.  \n**price**: latest average trade price across markets.  \n**circulating_supply**: approximate number of coins currently in circulation.  \n**total_supply**: approximate total amount of coins in existence right now (minus any coins that have been verifiably burned).  \n**max_supply**: our best approximation of the maximum amount of coins that will ever exist in the lifetime of the currency.  \n**num_market_pairs**: number of market pairs across all exchanges trading each currency.  \n**market_cap_by_total_supply_strict**: market cap by total supply.  \n**volume_24h**: rolling 24 hour adjusted trading volume.  \n**volume_7d**: rolling 24 hour adjusted trading volume.  \n**volume_30d**: rolling 24 hour adjusted trading volume.  \n**percent_change_1h**: 1 hour trading price percentage change for each currency.  \n**percent_change_24h**: 24 hour trading price percentage change for each currency.  \n**percent_change_7d**: 7 day trading price percentage change for each currency.  \n\n  **This endpoint is available on the following [API plans](https://coinmarketcap.com/api/pricing/):**\n  - Basic\n  - Builder\n  - Startup\n  - Growth\n  - Professional\n  - Enterprise\n\n**Cache / Update frequency:** Every 60 seconds.  \n**Plan credit use:** 1 call credit per 200 cryptocurrencies returned (rounded up) and 1 call credit per `convert` option beyond the first.\n**CMC equivalent pages:** Our latest cryptocurrency listing and ranking pages like [coinmarketcap.com/all/views/all/](https://coinmarketcap.com/all/views/all/), [coinmarketcap.com/tokens/](https://coinmarketcap.com/tokens/), [coinmarketcap.com/gainers-losers/](https://coinmarketcap.com/gainers-losers/), [coinmarketcap.com/new/](https://coinmarketcap.com/new/).     \n  \n***NOTE:** Use this endpoint if you need a sorted and paginated list of all cryptocurrencies. If you want to query for market data on a few specific cryptocurrencies use `/v1/cryptocurrency/quotes/latest` which is optimized for that purpose. The response data between these endpoints is otherwise the same.* ",
+        "description": "Returns a paginated list of all active cryptocurrencies with latest market data. The default \"market_cap\" sort returns cryptocurrency in order of CoinMarketCap's market cap rank (as outlined in [our methodology](https://coinmarketcap.com/methodology/)) but you may configure this call to order by another market ranking field. Use the \"convert\" option to return market values in multiple fiat and cryptocurrency conversions in the same call.\n\n\nYou may sort against any of the following:  \n**market_cap**: CoinMarketCap's market cap rank as outlined in [our methodology](https://coinmarketcap.com/methodology/).  \n**market_cap_strict**: A strict market cap sort (latest trade price x circulating supply).  \n**name**: The cryptocurrency name.  \n**symbol**: The cryptocurrency symbol.  \n**date_added**: Date cryptocurrency was added to the system.  \n**price**: latest average trade price across markets.  \n**circulating_supply**: approximate number of coins currently in circulation.  \n**total_supply**: approximate total amount of coins in existence right now (minus any coins that have been verifiably burned).  \n**max_supply**: our best approximation of the maximum amount of coins that will ever exist in the lifetime of the currency.  \n**num_market_pairs**: number of market pairs across all exchanges trading each currency.  \n**market_cap_by_total_supply_strict**: market cap by total supply.  \n**volume_24h**: rolling 24 hour adjusted trading volume.  \n**volume_7d**: rolling 24 hour adjusted trading volume.  \n**volume_30d**: rolling 24 hour adjusted trading volume.  \n**percent_change_1h**: 1 hour trading price percentage change for each currency.  \n**percent_change_24h**: 24 hour trading price percentage change for each currency.  \n**percent_change_7d**: 7 day trading price percentage change for each currency.  \n\n  **This endpoint is available on the following [API plans](https://coinmarketcap.com/api/pricing/):**\n  - Basic\n  - Builder\n  - Startup\n  - Growth\n  - Professional\n  - Enterprise\n\n**Cache / Update frequency:** Every 5 seconds for the top 500 cryptocurrencies (`cmc_rank` 1 to 500), and every 15 seconds for the others.  \n**Plan credit use:** 1 call credit per 200 cryptocurrencies returned (rounded up) and 1 call credit per `convert` option beyond the first.\n**CMC equivalent pages:** Our latest cryptocurrency listing and ranking pages like [coinmarketcap.com/all/views/all/](https://coinmarketcap.com/all/views/all/), [coinmarketcap.com/tokens/](https://coinmarketcap.com/tokens/), [coinmarketcap.com/gainers-losers/](https://coinmarketcap.com/gainers-losers/), [coinmarketcap.com/new/](https://coinmarketcap.com/new/).     \n  \n***NOTE:** Use this endpoint if you need a sorted and paginated list of all cryptocurrencies. If you want to query for market data on a few specific cryptocurrencies use `/v1/cryptocurrency/quotes/latest` which is optimized for that purpose. The response data between these endpoints is otherwise the same.* ",
         "parameters": [
           {
             "description": "Optionally offset the start (1-based index) of the paginated list of items to return.",
@@ -6806,7 +7162,7 @@
       "get": {
         "summary": "OHLCV Latest v1 (deprecated)",
         "operationId": "getV1CryptocurrencyOhlcvLatest",
-        "description": "Returns the latest OHLCV (Open, High, Low, Close, Volume) market values for one or more cryptocurrencies for the current UTC day. Since the current UTC day is still active these values are updated frequently. You can find the final calculated OHLCV values for the last completed UTC day along with all historic days using /cryptocurrency/ohlcv/historical. \n\n\n  **This endpoint is available on the following [API plans](https://coinmarketcap.com/api/pricing/):**\n  - ~~Basic~~\n  - ~~Builder~~\n  - Startup\n  - Growth\n  - Professional\n  - Enterprise\n\n  **Cache / Update frequency:** Every 10 minutes. Additional OHLCV intervals and 1 minute updates will be available in the future.  \n  **Plan credit use:** 1 call credit per 100 OHLCV values returned (rounded up) and 1 call credit per `convert` option beyond the first.  \n  **CMC equivalent pages:** No equivalent, this data is only available via API.",
+        "description": "Returns the latest OHLCV (Open, High, Low, Close, Volume) market values for one or more cryptocurrencies for the current UTC day. Since the current UTC day is still active these values are updated frequently. You can find the final calculated OHLCV values for the last completed UTC day along with all historic days using /cryptocurrency/ohlcv/historical. \n\n\n  **This endpoint is available on the following [API plans](https://coinmarketcap.com/api/pricing/):**\n  - ~~Basic~~\n  - ~~Builder~~\n  - Startup\n  - Growth\n  - Professional\n  - Enterprise\n\n  **Cache / Update frequency:** For `close`, every 5 seconds for the top 500 cryptocurrencies (`cmc_rank` 1 to 500) and every 15 seconds for the others. Every 5 to 7 minutes for `open`, `high`, `low`, and `volume`. Additional OHLCV intervals and 1 minute updates will be available in the future.  \n  **Plan credit use:** 1 call credit per 100 OHLCV values returned (rounded up) and 1 call credit per `convert` option beyond the first.  \n  **CMC equivalent pages:** No equivalent, this data is only available via API.",
         "parameters": [
           {
             "description": "One or more comma-separated cryptocurrency CoinMarketCap IDs. Example: 1,2",
@@ -7254,7 +7610,7 @@
       "get": {
         "summary": "Quotes Latest v1 (deprecated)",
         "operationId": "getV1CryptocurrencyQuotesLatest",
-        "description": "Returns the latest market quote for 1 or more cryptocurrencies. Use the \"convert\" option to return market values in multiple fiat and cryptocurrency conversions in the same call.\n\n\n**This endpoint is available on the following [API plans](https://coinmarketcap.com/api/pricing/):**\n- Basic\n- Startup\n- Builder\n- Growth\n- Professional\n- Enterprise\n\n**Cache / Update frequency:** Every 60 seconds.  \n**Plan credit use:** 1 call credit per 100 cryptocurrencies returned (rounded up) and 1 call credit per `convert` option beyond the first.  \n**CMC equivalent pages:** Latest market data pages for specific cryptocurrencies like [coinmarketcap.com/currencies/bitcoin/](https://coinmarketcap.com/currencies/bitcoin/).  \n   \n***NOTE:** Use this endpoint to request the latest quote for specific cryptocurrencies. If you need to request all cryptocurrencies use `/v1/cryptocurrency/listings/latest` which is optimized for that purpose. The response data between these endpoints is otherwise the same.*",
+        "description": "Returns the latest market quote for 1 or more cryptocurrencies. Use the \"convert\" option to return market values in multiple fiat and cryptocurrency conversions in the same call.\n\n\n**This endpoint is available on the following [API plans](https://coinmarketcap.com/api/pricing/):**\n- Basic\n- Startup\n- Builder\n- Growth\n- Professional\n- Enterprise\n\n**Cache / Update frequency:** Every 5 seconds for the top 500 cryptocurrencies (`cmc_rank` 1 to 500), and every 15 seconds for the others.  \n**Plan credit use:** 1 call credit per 100 cryptocurrencies returned (rounded up) and 1 call credit per `convert` option beyond the first.  \n**CMC equivalent pages:** Latest market data pages for specific cryptocurrencies like [coinmarketcap.com/currencies/bitcoin/](https://coinmarketcap.com/currencies/bitcoin/).  \n   \n***NOTE:** Use this endpoint to request the latest quote for specific cryptocurrencies. If you need to request all cryptocurrencies use `/v1/cryptocurrency/listings/latest` which is optimized for that purpose. The response data between these endpoints is otherwise the same.*",
         "parameters": [
           {
             "description": "One or more comma-separated cryptocurrency CoinMarketCap IDs. Example: 1,2",
@@ -8769,7 +9125,7 @@
         "summary": "Quotes Latest",
         "operationId": "getV1GlobalmetricsQuotesLatest",
         "x-keyless": true,
-        "description": "Returns the latest global cryptocurrency market metrics. Use the \"convert\" option to return market values in multiple fiat and cryptocurrency conversions in the same call.\n\n**This endpoint is available on the following [API plans](https://coinmarketcap.com/api/pricing/):**\n- Basic\n- Builder\n- Startup\n- Growth\n- Professional\n- Enterprise\n\n<Callout type=\"tip\" title=\"Available with no API key\">Call this endpoint keyless - no API key, no signup. Prefix the path with `/public-api`: `https://pro-api.coinmarketcap.com/public-api/v1/global-metrics/quotes/latest`. See the [Keyless Public API](https://coinmarketcap.com/api/documentation/pro-api-reference/keyless-public-api) for the full list, rate limits, and examples.</Callout>\n\n**Cache / Update frequency:** Every 5 minute.   \n**Plan credit use:** 1 call credit per call and 1 call credit per `convert` option beyond the first.   \n**CMC equivalent pages:** The latest aggregate global market stats ticker across all CMC pages like [coinmarketcap.com](https://coinmarketcap.com/).  ",
+        "description": "Returns the latest global cryptocurrency market metrics. Use the \"convert\" option to return market values in multiple fiat and cryptocurrency conversions in the same call.\n\n**This endpoint is available on the following [API plans](https://coinmarketcap.com/api/pricing/):**\n- Basic\n- Builder\n- Startup\n- Growth\n- Professional\n- Enterprise\n\n<Callout type=\"tip\" title=\"Available with no API key\">Call this endpoint keyless - no API key, no signup. Prefix the path with `/public-api`: `https://pro-api.coinmarketcap.com/public-api/v1/global-metrics/quotes/latest`. See the [Keyless Public API](https://coinmarketcap.com/api/documentation/pro-api-reference/keyless-public-api) for the full list, rate limits, and examples.</Callout>\n\n**Cache / Update frequency:** Every 5 minutes. When `convert` or `convert_id` is a cryptocurrency, its conversion rate updates every 5 seconds for the top 500 cryptocurrencies (`cmc_rank` 1 to 500) and every 15 seconds for the others.   \n**Plan credit use:** 1 call credit per call and 1 call credit per `convert` option beyond the first.   \n**CMC equivalent pages:** The latest aggregate global market stats ticker across all CMC pages like [coinmarketcap.com](https://coinmarketcap.com/).  ",
         "parameters": [
           {
             "description": "Optionally calculate market quotes in up to 120 currencies at once by passing a comma-separated list of cryptocurrency or fiat currency symbols. Each additional convert option beyond the first requires an additional call credit. A list of supported fiat options can be found [here](/guides/standards-and-conventions). Each conversion is returned in its own \"quote\" object.",
@@ -9051,7 +9407,7 @@
       "get": {
         "summary": "Quotes Latest v2",
         "operationId": "getV2CryptocurrencyQuotesLatest",
-        "description": "Returns the latest market quote for 1 or more cryptocurrencies. Use the \"convert\" option to return market values in multiple fiat and cryptocurrency conversions in the same call.\n\n**Please note**: This documentation relates to our updated V2 endpoint, which may be incompatible with our V1 versions. Documentation for deprecated endpoints can be found [the deprecated section](/pro-api-reference/deprecated).\n\n\n**This endpoint is available on the following [API plans](https://coinmarketcap.com/api/pricing/):**\n- Basic\n- Startup\n- Builder\n- Growth\n- Professional\n- Enterprise\n\n**Cache / Update frequency:** Every 60 seconds.  \n**Plan credit use:** 1 call credit per 100 cryptocurrencies returned (rounded up) and 1 call credit per `convert` option beyond the first.  \n**CMC equivalent pages:** Latest market data pages for specific cryptocurrencies like [coinmarketcap.com/currencies/bitcoin/](https://coinmarketcap.com/currencies/bitcoin/).  \n   \n***NOTE:** Use this endpoint to request the latest quote for specific cryptocurrencies. If you need to request all cryptocurrencies use `/v1/cryptocurrency/listings/latest` which is optimized for that purpose. The response data between these endpoints is otherwise the same.*",
+        "description": "Returns the latest market quote for 1 or more cryptocurrencies. Use the \"convert\" option to return market values in multiple fiat and cryptocurrency conversions in the same call.\n\n**Please note**: This documentation relates to our updated V2 endpoint, which may be incompatible with our V1 versions. Documentation for deprecated endpoints can be found [the deprecated section](/pro-api-reference/deprecated).\n\n\n**This endpoint is available on the following [API plans](https://coinmarketcap.com/api/pricing/):**\n- Basic\n- Startup\n- Builder\n- Growth\n- Professional\n- Enterprise\n\n**Cache / Update frequency:** Every 5 seconds for the top 500 cryptocurrencies (`cmc_rank` 1 to 500), and every 15 seconds for the others.  \n**Plan credit use:** 1 call credit per 100 cryptocurrencies returned (rounded up) and 1 call credit per `convert` option beyond the first.  \n**CMC equivalent pages:** Latest market data pages for specific cryptocurrencies like [coinmarketcap.com/currencies/bitcoin/](https://coinmarketcap.com/currencies/bitcoin/).  \n   \n***NOTE:** Use this endpoint to request the latest quote for specific cryptocurrencies. If you need to request all cryptocurrencies use `/v1/cryptocurrency/listings/latest` which is optimized for that purpose. The response data between these endpoints is otherwise the same.*",
         "parameters": [
           {
             "description": "One or more comma-separated cryptocurrency CoinMarketCap IDs. Example: 1,2",
@@ -12468,7 +12824,7 @@
       "get": {
         "summary": "RWA List",
         "operationId": "getV5RealWorldAssetsAssetsList",
-        "description": "Returns a paginated list of tracked Real-World Asset (RWA) assets with their tokenized aggregate quotes \u2014 average tokenized price, tokenized market cap, and 24h tokenized volume. Static metadata is **not** returned here \u2014 use `/v5/real-world-assets/info` for that. Mirrors the `/listings` market-data convention. Results default to `rwa_rank` ascending.\n\n  **This endpoint is available on the following [API plans](https://coinmarketcap.com/api/pricing/):**\n  - Basic\n  - Builder\n  - Startup\n  - Growth\n  - Professional\n  - Enterprise\n\n**Cache / Update frequency:** Every 1 minute.  \n**Plan credit use:** 1 call credit per 250 RWA assets returned (rounded up), plus 1 credit per `convert`/`convert_id` beyond the first.  ",
+        "description": "Returns a paginated list of tracked Real-World Asset (RWA) assets with their tokenized aggregate quotes \u2014 average tokenized price, tokenized market cap, and 24h tokenized volume. Static metadata is **not** returned here \u2014 use `/v5/real-world-assets/info` for that. Mirrors the `/listings` market-data convention. Results default to `rwa_rank` ascending.\n\n  **This endpoint is available on the following [API plans](https://coinmarketcap.com/api/pricing/):**\n  - Basic\n  - Builder\n  - Startup\n  - Growth\n  - Professional\n  - Enterprise\n\n**Cache / Update frequency:** Every 1 minute. When `convert` or `convert_id` is a cryptocurrency, its conversion rate updates every 5 seconds for the top 500 cryptocurrencies (`cmc_rank` 1 to 500) and every 15 seconds for the others.  \n**Plan credit use:** 1 call credit per 250 RWA assets returned (rounded up), plus 1 credit per `convert`/`convert_id` beyond the first.  ",
         "parameters": [
           {
             "description": "One or more comma-separated RWA asset IDs. Example: `1,2`. Only one identifier type (`rwa_id`, `rwa_slug`, or `symbol`) may be used per request.",
@@ -12835,7 +13191,7 @@
       "get": {
         "summary": "Quotes Latest",
         "operationId": "getV5RealWorldAssetsQuotesLatest",
-        "description": "Returns the latest market data for one or more Real-World Asset (RWA) assets: tokenized aggregate values (average tokenized price, market cap, 24h volume), the underlying on-chain tokens with their individual prices, and the TradFi markets where the asset trades. A zoom-in on specific assets by identifier, in contrast to the paginated `/v5/real-world-assets/assets/list`. No static metadata here \u2014 use `/v5/real-world-assets/info`. At least one of `rwa_id`, `rwa_slug`, or `symbol` is required, and only one identifier type may be used per request.\n\n  **This endpoint is available on the following [API plans](https://coinmarketcap.com/api/pricing/):**\n  - Basic\n  - Builder\n  - Startup\n  - Growth\n  - Professional\n  - Enterprise\n\n**Cache / Update frequency:** Every 60 seconds.  \n**Plan credit use:** 1 call credit per 250 RWA assets returned (rounded up), plus 1 credit per `convert`/`convert_id` beyond the first.  ",
+        "description": "Returns the latest market data for one or more Real-World Asset (RWA) assets: tokenized aggregate values (average tokenized price, market cap, 24h volume), the underlying on-chain tokens with their individual prices, and the TradFi markets where the asset trades. A zoom-in on specific assets by identifier, in contrast to the paginated `/v5/real-world-assets/assets/list`. No static metadata here \u2014 use `/v5/real-world-assets/info`. At least one of `rwa_id`, `rwa_slug`, or `symbol` is required, and only one identifier type may be used per request.\n\n  **This endpoint is available on the following [API plans](https://coinmarketcap.com/api/pricing/):**\n  - Basic\n  - Builder\n  - Startup\n  - Growth\n  - Professional\n  - Enterprise\n\n**Cache / Update frequency:** Every 60 seconds. When `convert` or `convert_id` is a cryptocurrency, its conversion rate updates every 5 seconds for the top 500 cryptocurrencies (`cmc_rank` 1 to 500) and every 15 seconds for the others.  \n**Plan credit use:** 1 call credit per 250 RWA assets returned (rounded up), plus 1 credit per `convert`/`convert_id` beyond the first.  ",
         "parameters": [
           {
             "description": "One or more comma-separated RWA asset IDs. Example: `1,2`. Only one identifier type (`rwa_id`, `rwa_slug`, or `symbol`) may be used per request.",
@@ -13368,6 +13724,523 @@
       }
     },
     "schemas": {
+      "Token_Unlocks_Cryptocurrency_Object": {
+        "type": "object",
+        "description": "One cryptocurrency's token unlock state.",
+        "properties": {
+          "crypto_id": {
+            "type": "integer",
+            "description": "CoinMarketCap cryptocurrency ID.",
+            "example": 11841
+          },
+          "name": { "type": "string", "description": "Cryptocurrency name.", "example": "Arbitrum" },
+          "symbol": { "type": "string", "description": "Cryptocurrency symbol.", "example": "ARB" },
+          "slug": { "type": "string", "description": "Cryptocurrency slug.", "example": "arbitrum" },
+          "cmc_rank": {
+            "type": ["integer", "null"],
+            "description": "The coin's CoinMarketCap market-cap rank. `null` when the coin is unranked."
+          },
+          "max_supply": {
+            "type": ["number", "null"],
+            "description": "Max supply, the base for every `*_percentage` field. `null` when the supply has no cap."
+          },
+          "infinite_supply": {
+            "type": "boolean",
+            "description": "`true` when the coin's supply has no cap."
+          },
+          "total_supply": { "type": "number", "description": "Total supply." },
+          "circulating_supply": {
+            "type": "number",
+            "description": "Circulating supply verified by CoinMarketCap."
+          },
+          "self_reported_circulating_supply": {
+            "type": ["number", "null"],
+            "description": "Circulating supply reported by the project. `null` if the project hasn't reported one."
+          },
+          "unlocked_amount": {
+            "type": "number",
+            "description": "Tokens unlocked to date under the schedule. This is the Unlocked Circulating Supply (UCS) shown on the coin page."
+          },
+          "locked_amount": {
+            "type": "number",
+            "description": "Tokens still locked under the schedule."
+          },
+          "untracked_amount": {
+            "type": "number",
+            "description": "Part of the max supply that the schedule doesn't cover: max supply minus `unlocked_amount` and `locked_amount`."
+          },
+          "unlocked_percentage": {
+            "type": "number",
+            "description": "`unlocked_amount` as percentage points of max supply (`41.8721` means 41.8721%)."
+          },
+          "locked_percentage": {
+            "type": "number",
+            "description": "`locked_amount` as percentage points of max supply."
+          },
+          "untracked_percentage": {
+            "type": "number",
+            "description": "`untracked_amount` as percentage points of max supply."
+          },
+          "self_reported": {
+            "type": "boolean",
+            "description": "`true` when the project supplied the unlock schedule itself."
+          },
+          "schedule_last_updated": {
+            "type": "string",
+            "format": "date-time",
+            "description": "When CoinMarketCap last updated this coin's unlock schedule. For the time of the price, see `quotes[].last_updated`."
+          },
+          "next_unlock": {
+            "type": ["object", "null"],
+            "description": "The coin's next unlock. Unless `include_small_unlocks=true`, it is the next unlock that isn't small. `null` when there is none, for example after vesting has finished.",
+            "properties": {
+              "date": { "type": "string", "format": "date-time", "description": "Time of the unlock." },
+              "amount": { "type": "number", "description": "Tokens released." },
+              "amount_percentage": {
+                "type": "number",
+                "description": "`amount` as percentage points of max supply."
+              },
+              "is_small_unlock": {
+                "type": "boolean",
+                "description": "`true` when CoinMarketCap counts this unlock as small, the same rule as the website's **Small Unlocks** toggle. Can only be `true` with `include_small_unlocks=true`."
+              },
+              "allocations": {
+                "type": "array",
+                "description": "How the unlock splits between the coin's allocations.",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "allocation_name": {
+                      "type": "string",
+                      "description": "The project's own label for the allocation, for example `Investors` or `Team`. Names are not normalised across projects."
+                    },
+                    "vesting_type": {
+                      "type": "string",
+                      "description": "How this allocation vests.",
+                      "enum": ["linear", "cliff", "tge", "non_linear", "inflationary", "deflationary"]
+                    },
+                    "amount": {
+                      "type": "number",
+                      "description": "Tokens released from this allocation."
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "quotes": {
+            "type": "array",
+            "description": "One entry per requested convert currency.",
+            "items": {
+              "type": "object",
+              "properties": {
+                "crypto_id": {
+                  "type": "integer",
+                  "description": "CoinMarketCap ID of the convert currency (e.g. `2781` for USD).",
+                  "example": 2781
+                },
+                "symbol": {
+                  "type": "string",
+                  "description": "Symbol of the convert currency (e.g. `USD`).",
+                  "example": "USD"
+                },
+                "price": {
+                  "type": "number",
+                  "description": "The coin's latest price in the convert currency."
+                },
+                "unlocked_market_cap": {
+                  "type": "number",
+                  "description": "Unlocked market cap (UMC): `price` × `unlocked_amount`."
+                },
+                "next_unlock_value": {
+                  "type": ["number", "null"],
+                  "description": "Value of the next unlock: `price` × `next_unlock.amount`. `null` when `next_unlock` is `null`."
+                },
+                "last_updated": {
+                  "type": "string",
+                  "format": "date-time",
+                  "description": "Time of the price used."
+                }
+              }
+            }
+          }
+        }
+      },
+      "Token_Unlocks_List_-_Results_object": {
+        "type": "object",
+        "description": "Results of your query returned as an object.",
+        "example": {
+          "cryptocurrencies": [
+            {
+              "crypto_id": 37456,
+              "name": "OpenLedger",
+              "symbol": "OPEN",
+              "slug": "openledger",
+              "cmc_rank": 315,
+              "max_supply": 1000000000,
+              "infinite_supply": false,
+              "total_supply": 1000000000,
+              "circulating_supply": 1000000000,
+              "self_reported_circulating_supply": null,
+              "unlocked_amount": 418721460.4462559,
+              "locked_amount": 581278539.5537441,
+              "untracked_amount": 0,
+              "unlocked_percentage": 41.8721,
+              "locked_percentage": 58.1279,
+              "untracked_percentage": 0,
+              "self_reported": true,
+              "schedule_last_updated": "2026-12-08T09:56:32.116Z",
+              "next_unlock": {
+                "date": "2026-12-08T13:00:00.000Z",
+                "amount": 18992783.44653219,
+                "amount_percentage": 1.8993,
+                "is_small_unlock": false,
+                "allocations": [
+                  {
+                    "allocation_name": "Community",
+                    "vesting_type": "linear",
+                    "amount": 7906133.55319149
+                  },
+                  {
+                    "allocation_name": "Team/Advisors/Contractors",
+                    "vesting_type": "linear",
+                    "amount": 3642857.14285714
+                  },
+                  {
+                    "allocation_name": "Ecosystem incentives",
+                    "vesting_type": "linear",
+                    "amount": 1702127.65957447
+                  },
+                  {
+                    "allocation_name": "Private Sale investor",
+                    "vesting_type": "linear",
+                    "amount": 5741665.09090909
+                  }
+                ]
+              },
+              "quotes": [
+                {
+                  "crypto_id": 2781,
+                  "symbol": "USD",
+                  "price": 0.06364857686116875,
+                  "unlocked_market_cap": 26651025.05863435,
+                  "next_unlock_value": 1208863.63700414,
+                  "last_updated": "2026-12-08T10:13:12.052Z"
+                }
+              ]
+            },
+            {
+              "crypto_id": 29370,
+              "name": "Ta-da",
+              "symbol": "TADA",
+              "slug": "ta-da",
+              "cmc_rank": 2302,
+              "max_supply": 1000000000,
+              "infinite_supply": false,
+              "total_supply": 1000000000,
+              "circulating_supply": 694966365,
+              "self_reported_circulating_supply": 48930000,
+              "unlocked_amount": 758765659.838275,
+              "locked_amount": 241232040.16172495,
+              "untracked_amount": 2300.00000005,
+              "unlocked_percentage": 75.8766,
+              "locked_percentage": 24.1232,
+              "untracked_percentage": 0.0002,
+              "self_reported": true,
+              "schedule_last_updated": "2026-12-08T09:56:29.606Z",
+              "next_unlock": {
+                "date": "2026-12-09T00:00:00.000Z",
+                "amount": 17037204.98652291,
+                "amount_percentage": 1.7037,
+                "is_small_unlock": false,
+                "allocations": [
+                  { "allocation_name": "Team", "vesting_type": "linear", "amount": 3207226.41509434 },
+                  { "allocation_name": "Private Sale", "vesting_type": "linear", "amount": 7856250 },
+                  { "allocation_name": "Seed", "vesting_type": "linear", "amount": 4545000 },
+                  {
+                    "allocation_name": "Advisors",
+                    "vesting_type": "linear",
+                    "amount": 1428728.57142857
+                  }
+                ]
+              },
+              "quotes": [
+                {
+                  "crypto_id": 2781,
+                  "symbol": "USD",
+                  "price": 0.000079628294732476,
+                  "unlocked_market_cap": 60419.21559448,
+                  "next_unlock_value": 1356.64358008,
+                  "last_updated": "2026-12-08T10:13:06.031Z"
+                }
+              ]
+            }
+          ],
+          "total_size": 264,
+          "has_more": true
+        },
+        "properties": {
+          "cryptocurrencies": {
+            "type": "array",
+            "description": "One object per cryptocurrency, ordered by `sort` / `sort_dir`.",
+            "items": { "$ref": "#/components/schemas/Token_Unlocks_Cryptocurrency_Object" }
+          },
+          "total_size": {
+            "type": "integer",
+            "description": "Total number of matching cryptocurrencies across all pages.",
+            "example": 264
+          },
+          "has_more": {
+            "type": "boolean",
+            "description": "`true` if more records exist beyond this page, else `false`.",
+            "example": true
+          }
+        }
+      },
+      "Token_Unlocks_List_-_Response_Model": {
+        "type": "object",
+        "properties": {
+          "data": { "$ref": "#/components/schemas/Token_Unlocks_List_-_Results_object" },
+          "status": { "$ref": "#/components/schemas/API_Status_Object" }
+        },
+        "required": ["data"]
+      },
+      "Token_Unlocks_Latest_-_Results_object": {
+        "type": "object",
+        "description": "Results of your query returned as an object.",
+        "example": {
+          "cryptocurrencies": [
+            {
+              "crypto_id": 11841,
+              "name": "Arbitrum",
+              "symbol": "ARB",
+              "slug": "arbitrum",
+              "cmc_rank": 61,
+              "max_supply": 10000000000,
+              "infinite_supply": false,
+              "total_supply": 9999998977.6302241,
+              "circulating_supply": 6997670388,
+              "self_reported_circulating_supply": null,
+              "unlocked_amount": 9659761265.37987,
+              "locked_amount": 340238734.6201296,
+              "untracked_amount": 4e-7,
+              "unlocked_percentage": 96.5976,
+              "locked_percentage": 3.4024,
+              "untracked_percentage": 0,
+              "self_reported": true,
+              "schedule_last_updated": "2026-12-08T09:56:27.537Z",
+              "next_unlock": null,
+              "quotes": [
+                {
+                  "crypto_id": 2781,
+                  "symbol": "USD",
+                  "price": 0.10581891585557869,
+                  "unlocked_market_cap": 1022185464.5262108,
+                  "next_unlock_value": null,
+                  "last_updated": "2026-12-08T10:13:06.046Z"
+                }
+              ]
+            },
+            {
+              "crypto_id": 20947,
+              "name": "Sui",
+              "symbol": "SUI",
+              "slug": "sui",
+              "cmc_rank": 27,
+              "max_supply": 10000000000,
+              "infinite_supply": false,
+              "total_supply": 10000000000,
+              "circulating_supply": 4159640598.620363,
+              "self_reported_circulating_supply": 4139043544.13,
+              "unlocked_amount": 4159640598.6666665,
+              "locked_amount": 5840359401.333333,
+              "untracked_amount": 5e-7,
+              "unlocked_percentage": 41.5964,
+              "locked_percentage": 58.4036,
+              "untracked_percentage": 0,
+              "self_reported": true,
+              "schedule_last_updated": "2026-12-08T09:56:28.470Z",
+              "next_unlock": {
+                "date": "2030-06-01T00:00:00.000Z",
+                "amount": 5217206744,
+                "amount_percentage": 52.1721,
+                "is_small_unlock": false,
+                "allocations": [
+                  {
+                    "allocation_name": "Allocated Release after 2030",
+                    "vesting_type": "cliff",
+                    "amount": 5217206744
+                  }
+                ]
+              },
+              "quotes": [
+                {
+                  "crypto_id": 2781,
+                  "symbol": "USD",
+                  "price": 0.5982203304073018,
+                  "unlocked_market_cap": 2488381573.3099999,
+                  "next_unlock_value": 3121039142.19888322,
+                  "last_updated": "2026-12-08T10:13:12.038Z"
+                }
+              ]
+            }
+          ]
+        },
+        "properties": {
+          "cryptocurrencies": {
+            "type": "array",
+            "description": "One object per requested cryptocurrency, in request order.",
+            "items": { "$ref": "#/components/schemas/Token_Unlocks_Cryptocurrency_Object" }
+          }
+        }
+      },
+      "Token_Unlocks_Latest_-_Response_Model": {
+        "type": "object",
+        "properties": {
+          "data": { "$ref": "#/components/schemas/Token_Unlocks_Latest_-_Results_object" },
+          "status": { "$ref": "#/components/schemas/API_Status_Object" }
+        },
+        "required": ["data"]
+      },
+      "Token_Unlock_Allocations_-_Results_object": {
+        "type": "object",
+        "description": "Results of your query returned as an object.",
+        "example": {
+          "cryptocurrencies": [
+            {
+              "crypto_id": 11841,
+              "name": "Arbitrum",
+              "symbol": "ARB",
+              "slug": "arbitrum",
+              "max_supply": 10000000000,
+              "schedule_last_updated": "2026-12-08T09:56:27.537Z",
+              "allocations": [
+                {
+                  "allocation_name": "Investors",
+                  "total_amount": 1753992622,
+                  "total_percentage": 17.5399,
+                  "unlocked_amount": 1644368083.16666652,
+                  "unlocked_percentage": 16.4437,
+                  "unlock_progress": 93.75
+                },
+                {
+                  "allocation_name": "Team / future team / advisors",
+                  "total_amount": 2693961299,
+                  "total_percentage": 26.9396,
+                  "unlocked_amount": 2525588717.83333326,
+                  "unlocked_percentage": 25.2559,
+                  "unlock_progress": 93.75
+                },
+                {
+                  "allocation_name": "Daos in Arbitrum ecosystem",
+                  "total_amount": 750000000,
+                  "total_percentage": 7.5,
+                  "unlocked_amount": 687758385.37987062,
+                  "unlocked_percentage": 6.8776,
+                  "unlock_progress": 91.7011
+                },
+                {
+                  "allocation_name": "Individual Wallets",
+                  "total_amount": 1205551615,
+                  "total_percentage": 12.0555,
+                  "unlocked_amount": 1205551615,
+                  "unlocked_percentage": 12.0555,
+                  "unlock_progress": 100
+                },
+                {
+                  "allocation_name": "Arbitrum DAO Treasury",
+                  "total_amount": 3596494464,
+                  "total_percentage": 35.9649,
+                  "unlocked_amount": 3596494464,
+                  "unlocked_percentage": 35.9649,
+                  "unlock_progress": 100
+                }
+              ]
+            }
+          ]
+        },
+        "properties": {
+          "cryptocurrencies": {
+            "type": "array",
+            "description": "One object per requested cryptocurrency, in request order.",
+            "items": {
+              "type": "object",
+              "properties": {
+                "crypto_id": {
+                  "type": "integer",
+                  "description": "CoinMarketCap cryptocurrency ID.",
+                  "example": 11841
+                },
+                "name": {
+                  "type": "string",
+                  "description": "Cryptocurrency name.",
+                  "example": "Arbitrum"
+                },
+                "symbol": {
+                  "type": "string",
+                  "description": "Cryptocurrency symbol.",
+                  "example": "ARB"
+                },
+                "slug": {
+                  "type": "string",
+                  "description": "Cryptocurrency slug.",
+                  "example": "arbitrum"
+                },
+                "max_supply": {
+                  "type": ["number", "null"],
+                  "description": "Max supply, the base for every `*_percentage` field. `null` when the supply has no cap."
+                },
+                "schedule_last_updated": {
+                  "type": "string",
+                  "format": "date-time",
+                  "description": "When CoinMarketCap last updated this coin's unlock schedule."
+                },
+                "allocations": {
+                  "type": "array",
+                  "description": "One entry per allocation, in the project's own order.",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "allocation_name": {
+                        "type": "string",
+                        "description": "The project's own label for the allocation, for example `Investors` or `Team`. Names are not normalised across projects."
+                      },
+                      "total_amount": {
+                        "type": "number",
+                        "description": "Tokens assigned to this allocation over the whole schedule."
+                      },
+                      "total_percentage": {
+                        "type": "number",
+                        "description": "`total_amount` as percentage points of max supply."
+                      },
+                      "unlocked_amount": {
+                        "type": "number",
+                        "description": "Tokens of this allocation unlocked to date."
+                      },
+                      "unlocked_percentage": {
+                        "type": "number",
+                        "description": "`unlocked_amount` as percentage points of max supply."
+                      },
+                      "unlock_progress": {
+                        "type": "number",
+                        "description": "Share of this allocation's own total that has unlocked: `unlocked_amount` / `total_amount` × 100. `100` means fully vested."
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "Token_Unlock_Allocations_-_Response_Model": {
+        "type": "object",
+        "properties": {
+          "data": { "$ref": "#/components/schemas/Token_Unlock_Allocations_-_Results_object" },
+          "status": { "$ref": "#/components/schemas/API_Status_Object" }
+        },
+        "required": ["data"]
+      },
       "V1_DEX_Holders_Trend_List_-_Response_Model": {
         "type": "object",
         "properties": {
@@ -26091,7 +26964,7 @@
         "properties": {
           "data": {
             "type": "array",
-            "description": "Candles, oldest first. Empty when the window has no data.\n\nEach candle is an array of 10 values. Read them by index:\n\n| Index | Value |\n|---|---|\n| 0 | Open price |\n| 1 | High price |\n| 2 | Low price |\n| 3 | Close price |\n| 4 | Volume |\n| 5 | Market cap |\n| 6 | Open time - start of the period (ISO 8601, UTC) |\n| 7 | High time - time of the high price |\n| 8 | Low time - time of the low price |\n| 9 | Close time - end of the period |",
+            "description": "Candles, oldest first. Empty when the window has no data.\n\nEach candle is an array of 10 values. Read them by index:\n\n| Index | Value |\n|---|---|\n| 0 | Open price |\n| 1 | High price |\n| 2 | Low price |\n| 3 | Close price |\n| 4 | Volume |\n| 5 | Market cap |\n| 6 | Open time - start of the period (ISO 8601, UTC) |\n| 7 | High time - time of the high price (`null` for `1m`) |\n| 8 | Low time - time of the low price (`null` for `1m`) |\n| 9 | Close time - end of the period |",
             "items": {
               "$ref": "#/components/schemas/Cryptocurrency_OHLCV_Historical_v5_-_Candle"
             }
@@ -26193,7 +27066,7 @@
               "number",
               "null"
             ],
-            "description": "Trading volume in the period."
+            "description": "Trading volume in the period for `1d`, `1w` and `1M`. For `1m`, `15m`, `1h` and `4h`, the rolling 24-hour volume at the close of the period."
           },
           {
             "title": "marketcap",
@@ -26217,7 +27090,7 @@
               "string",
               "null"
             ],
-            "description": "Time of the high price (ISO 8601, UTC)."
+            "description": "Time of the high price (ISO 8601, UTC). `null` for `1m`."
           },
           {
             "title": "lowTime",
@@ -26225,7 +27098,7 @@
               "string",
               "null"
             ],
-            "description": "Time of the low price (ISO 8601, UTC)."
+            "description": "Time of the low price (ISO 8601, UTC). `null` for `1m`."
           },
           {
             "title": "closeTime",
