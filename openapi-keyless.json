@@ -17,6 +17,9 @@
       "name": "Exchange"
     },
     {
+      "name": "Derivatives"
+    },
+    {
       "name": "Global Metrics"
     },
     {
@@ -44,7 +47,7 @@
         "summary": "Cryptocurrency ID Map",
         "operationId": "getV1CryptocurrencyMap",
         "x-keyless": true,
-        "description": "Returns a mapping of all cryptocurrencies to unique CoinMarketCap `id`s. Per our [Best practices](/guides/best-practices) we recommend utilizing CMC ID instead of cryptocurrency symbols to securely identify cryptocurrencies with our other endpoints and in your own application logic.  Each cryptocurrency returned includes typical identifiers such as `name`, `symbol`, and `token_address` for flexible mapping to `id`.   \n  \n  By default this endpoint returns cryptocurrencies that have actively tracked markets on supported exchanges. You may receive a map of all inactive cryptocurrencies by passing `listing_status=inactive`. You may also receive a map of registered cryptocurrency projects that are listed but do not yet meet methodology requirements to have tracked markets via `listing_status=untracked`. Please review our <a target=\"_blank\" href=\"https://coinmarketcap.com/methodology/\">methodology documentation</a> for additional details on listing states. \n    \n  Cryptocurrencies returned include `first_historical_data` and `last_historical_data` timestamps to conveniently reference historical date ranges available to query with historical time-series data endpoints. You may also use the `aux` parameter to only include properties you require to slim down the payload if calling this endpoint frequently. \n\n  **This endpoint is available on the following [API plans](https://coinmarketcap.com/api/pricing/):**\n  - Basic\n  - Builder\n  - Startup\n  - Growth\n  - Professional\n  - Enterprise\n\n  **No credit is needed when querying this endpoint.**\n\n<Callout type=\"tip\" title=\"Available with no API key\">Call this endpoint keyless - no API key, no signup. Prefix the path with `/public-api`: `https://pro-api.coinmarketcap.com/public-api/v1/cryptocurrency/map`. See the [Keyless Public API](https://coinmarketcap.com/api/documentation/pro-api-reference/keyless-public-api) for the full list, rate limits, and examples.</Callout>\n\n**Cache / Update frequency:** Mapping data is updated only as needed, every 30 seconds.  \n**CMC equivalent pages:** No equivalent, this data is only available via API.",
+        "description": "Returns a mapping of all cryptocurrencies to unique CoinMarketCap `id`s. Per our [Best practices](/guides/best-practices) we recommend utilizing CMC ID instead of cryptocurrency symbols to securely identify cryptocurrencies with our other endpoints and in your own application logic.  Each cryptocurrency returned includes typical identifiers such as `name`, `symbol`, and `token_address` for flexible mapping to `id`.   \n  \n  By default this endpoint returns cryptocurrencies that have actively tracked markets on supported exchanges. You may receive a map of all inactive cryptocurrencies by passing `listing_status=inactive`. You may also receive a map of registered cryptocurrency projects that are listed but do not yet meet methodology requirements to have tracked markets via `listing_status=untracked`. Please review our <a target=\"_blank\" href=\"https://coinmarketcap.com/methodology/\">methodology documentation</a> for additional details on listing states. \n    \n  Cryptocurrencies returned include `first_historical_data` and `last_historical_data` timestamps to conveniently reference historical date ranges available to query with historical time-series data endpoints. You may also use the `aux` parameter to only include properties you require to slim down the payload if calling this endpoint frequently. \n\n  **This endpoint is available on the following [API plans](https://coinmarketcap.com/api/pricing/):**\n  - Basic\n  - Builder\n  - Startup\n  - Growth\n  - Professional\n  - Enterprise\n\n  **No credit is needed when querying this endpoint.**\n\n<Callout type=\"tip\" title=\"Available with no API key\">\n\nCall this endpoint keyless - no API key, no signup. Prefix the path with `/public-api`: `https://pro-api.coinmarketcap.com/public-api/v1/cryptocurrency/map`. See the [Keyless Public API](https://coinmarketcap.com/api/documentation/pro-api-reference/keyless-public-api) for the full list, rate limits, and examples.\n\n</Callout>\n\n**Cache / Update frequency:** Mapping data is updated only as needed, every 30 seconds.  \n**CMC equivalent pages:** No equivalent, this data is only available via API.",
         "parameters": [
           {
             "description": "Only active cryptocurrencies are returned by default. Pass `inactive` to get a list of cryptocurrencies that are no longer active. Pass `untracked` to get a list of cryptocurrencies that are listed but do not yet meet methodology requirements to have tracked markets available. You may pass one or more comma-separated values.",
@@ -182,7 +185,7 @@
           "Cryptocurrency"
         ],
         "summary": "Listings Latest",
-        "description": "Returns a paginated list of all active cryptocurrencies with latest market data. The default \"market_cap\" sort returns cryptocurrency in order of CoinMarketCap's market cap rank (as outlined in [our methodology](https://coinmarketcap.com/methodology/)) but you may configure this call to order by another market ranking field. Use the \"convert\" option to return market values in multiple fiat and cryptocurrency conversions in the same call.\n\n\nYou may sort against any of the following:  \n**market_cap**: CoinMarketCap's market cap rank as outlined in [our methodology](https://coinmarketcap.com/methodology/).  \n**market_cap_strict**: A strict market cap sort (latest trade price x circulating supply).  \n**name**: The cryptocurrency name.  \n**symbol**: The cryptocurrency symbol.  \n**date_added**: Date cryptocurrency was added to the system.  \n**price**: latest average trade price across markets.  \n**circulating_supply**: approximate number of coins currently in circulation.  \n**total_supply**: approximate total amount of coins in existence right now (minus any coins that have been verifiably burned).  \n**max_supply**: our best approximation of the maximum amount of coins that will ever exist in the lifetime of the currency.  \n**num_market_pairs**: number of market pairs across all exchanges trading each currency.  \n**market_cap_by_total_supply_strict**: market cap by total supply.  \n**volume_24h**: rolling 24 hour adjusted trading volume.  \n**volume_7d**: rolling 24 hour adjusted trading volume.  \n**volume_30d**: rolling 24 hour adjusted trading volume.  \n**percent_change_1h**: 1 hour trading price percentage change for each currency.  \n**percent_change_24h**: 24 hour trading price percentage change for each currency.  \n**percent_change_7d**: 7 day trading price percentage change for each currency.  \n\n  **This endpoint is available on the following [API plans](https://coinmarketcap.com/api/pricing/):**\n  - Basic\n  - Builder\n  - Startup\n  - Growth\n  - Professional\n  - Enterprise\n\n<Callout type=\"tip\" title=\"Available with no API key\">Call this endpoint keyless - no API key, no signup. Prefix the path with `/public-api`: `https://pro-api.coinmarketcap.com/public-api/v3/cryptocurrency/listings/latest`. See the [Keyless Public API](https://coinmarketcap.com/api/documentation/pro-api-reference/keyless-public-api) for the full list, rate limits, and examples.</Callout>\n\n**Cache / Update frequency:** Every 5 seconds for the top 500 cryptocurrencies (`cmc_rank` 1 to 500), and every 15 seconds for the others.  \n**Plan credit use:** 1 call credit per 250 cryptocurrencies returned (rounded up) and 1 call credit per \\`convert\\` option beyond the first.\n**CMC equivalent pages:** Our latest cryptocurrency listing and ranking pages like [coinmarketcap.com/all/views/all/](https://coinmarketcap.com/all/views/all/), [coinmarketcap.com/tokens/](https://coinmarketcap.com/tokens/), [coinmarketcap.com/gainers-losers/](https://coinmarketcap.com/gainers-losers/), [coinmarketcap.com/new/](https://coinmarketcap.com/new/).     \n  \n***NOTE:** Use this endpoint if you need a sorted and paginated list of all cryptocurrencies. If you want to query for market data on a few specific cryptocurrencies use `/v3/cryptocurrency/quotes/latest` which is optimized for that purpose. The response data between these endpoints is otherwise the same.* ",
+        "description": "Returns a paginated list of all active cryptocurrencies with latest market data. The default \"market_cap\" sort returns cryptocurrency in order of CoinMarketCap's market cap rank (as outlined in [our methodology](https://coinmarketcap.com/methodology/)) but you may configure this call to order by another market ranking field. Use the \"convert\" option to return market values in multiple fiat and cryptocurrency conversions in the same call.\n\n\nYou may sort against any of the following:  \n**market_cap**: CoinMarketCap's market cap rank as outlined in [our methodology](https://coinmarketcap.com/methodology/).  \n**market_cap_strict**: A strict market cap sort (latest trade price x circulating supply).  \n**name**: The cryptocurrency name.  \n**symbol**: The cryptocurrency symbol.  \n**date_added**: Date cryptocurrency was added to the system.  \n**price**: latest average trade price across markets.  \n**circulating_supply**: approximate number of coins currently in circulation.  \n**total_supply**: approximate total amount of coins in existence right now (minus any coins that have been verifiably burned).  \n**max_supply**: our best approximation of the maximum amount of coins that will ever exist in the lifetime of the currency.  \n**num_market_pairs**: number of market pairs across all exchanges trading each currency.  \n**market_cap_by_total_supply_strict**: market cap by total supply.  \n**volume_24h**: rolling 24 hour adjusted trading volume.  \n**volume_7d**: rolling 24 hour adjusted trading volume.  \n**volume_30d**: rolling 24 hour adjusted trading volume.  \n**percent_change_1h**: 1 hour trading price percentage change for each currency.  \n**percent_change_24h**: 24 hour trading price percentage change for each currency.  \n**percent_change_7d**: 7 day trading price percentage change for each currency.  \n\n  **This endpoint is available on the following [API plans](https://coinmarketcap.com/api/pricing/):**\n  - Basic\n  - Builder\n  - Startup\n  - Growth\n  - Professional\n  - Enterprise\n\n<Callout type=\"tip\" title=\"Available with no API key\">\n\nCall this endpoint keyless - no API key, no signup. Prefix the path with `/public-api`: `https://pro-api.coinmarketcap.com/public-api/v3/cryptocurrency/listings/latest`. See the [Keyless Public API](https://coinmarketcap.com/api/documentation/pro-api-reference/keyless-public-api) for the full list, rate limits, and examples.\n\n</Callout>\n\n**Cache / Update frequency:** Every 5 seconds for the top 500 cryptocurrencies (`cmc_rank` 1 to 500), and every 15 seconds for the others.  \n**Plan credit use:** 1 call credit per 250 cryptocurrencies returned (rounded up) and 1 call credit per \\`convert\\` option beyond the first.\n**CMC equivalent pages:** Our latest cryptocurrency listing and ranking pages like [coinmarketcap.com/all/views/all/](https://coinmarketcap.com/all/views/all/), [coinmarketcap.com/tokens/](https://coinmarketcap.com/tokens/), [coinmarketcap.com/gainers-losers/](https://coinmarketcap.com/gainers-losers/), [coinmarketcap.com/new/](https://coinmarketcap.com/new/).     \n  \n***NOTE:** Use this endpoint if you need a sorted and paginated list of all cryptocurrencies. If you want to query for market data on a few specific cryptocurrencies use `/v3/cryptocurrency/quotes/latest` which is optimized for that purpose. The response data between these endpoints is otherwise the same.* ",
         "operationId": "getV3CryptocurrencyListingsLatest",
         "x-keyless": true,
         "parameters": [
@@ -677,7 +680,7 @@
           "Cryptocurrency"
         ],
         "summary": "Quotes Latest",
-        "description": "Returns the latest market quote for 1 or more cryptocurrencies. Use the \"convert\" option to return market values in multiple fiat and cryptocurrency conversions in the same call.\n\n**Please note**: This documentation relates to our updated V3 endpoint, which may be incompatible with our V2 versions. Documentation for deprecated endpoints can be found [the deprecated section](/pro-api-reference/deprecated).\n\n\n**This endpoint is available on the following [API plans](https://coinmarketcap.com/api/pricing/):**\n- Basic\n- Startup\n- Builder\n- Growth\n- Professional\n- Enterprise\n\n<Callout type=\"tip\" title=\"Available with no API key\">Call this endpoint keyless - no API key, no signup. Prefix the path with `/public-api`: `https://pro-api.coinmarketcap.com/public-api/v3/cryptocurrency/quotes/latest`. See the [Keyless Public API](https://coinmarketcap.com/api/documentation/pro-api-reference/keyless-public-api) for the full list, rate limits, and examples.</Callout>\n\n**Cache / Update frequency:** Every 5 seconds for the top 500 cryptocurrencies (`cmc_rank` 1 to 500), and every 15 seconds for the others.  \n**Plan credit use:** 1 call credit per 250 cryptocurrencies returned (rounded up) and 1 call credit per \\`convert\\` option beyond the first.  \n**CMC equivalent pages:** Latest market data pages for specific cryptocurrencies like [coinmarketcap.com/currencies/bitcoin/](https://coinmarketcap.com/currencies/bitcoin/).  \n   \n***NOTE:** Use this endpoint to request the latest quote for specific cryptocurrencies. If you need to request all cryptocurrencies use `/v3/cryptocurrency/listings/latest` which is optimized for that purpose. The response data between these endpoints is otherwise the same.*",
+        "description": "Returns the latest market quote for 1 or more cryptocurrencies. Use the \"convert\" option to return market values in multiple fiat and cryptocurrency conversions in the same call.\n\n**Please note**: This documentation relates to our updated V3 endpoint, which may be incompatible with our V2 versions. Documentation for deprecated endpoints can be found [the deprecated section](/pro-api-reference/deprecated).\n\n\n**This endpoint is available on the following [API plans](https://coinmarketcap.com/api/pricing/):**\n- Basic\n- Startup\n- Builder\n- Growth\n- Professional\n- Enterprise\n\n<Callout type=\"tip\" title=\"Available with no API key\">\n\nCall this endpoint keyless - no API key, no signup. Prefix the path with `/public-api`: `https://pro-api.coinmarketcap.com/public-api/v3/cryptocurrency/quotes/latest`. See the [Keyless Public API](https://coinmarketcap.com/api/documentation/pro-api-reference/keyless-public-api) for the full list, rate limits, and examples.\n\n</Callout>\n\n**Cache / Update frequency:** Every 5 seconds for the top 500 cryptocurrencies (`cmc_rank` 1 to 500), and every 15 seconds for the others.  \n**Plan credit use:** 1 call credit per 250 cryptocurrencies returned (rounded up) and 1 call credit per \\`convert\\` option beyond the first.  \n**CMC equivalent pages:** Latest market data pages for specific cryptocurrencies like [coinmarketcap.com/currencies/bitcoin/](https://coinmarketcap.com/currencies/bitcoin/).  \n   \n***NOTE:** Use this endpoint to request the latest quote for specific cryptocurrencies. If you need to request all cryptocurrencies use `/v3/cryptocurrency/listings/latest` which is optimized for that purpose. The response data between these endpoints is otherwise the same.*",
         "operationId": "getV3CryptocurrencyQuotesLatest",
         "x-keyless": true,
         "parameters": [
@@ -764,7 +767,7 @@
         "summary": "Metadata",
         "operationId": "getV2CryptocurrencyInfo",
         "x-keyless": true,
-        "description": "Returns all static metadata available for one or more cryptocurrencies. This information includes details like logo, description, official website URL, social links, and links to a cryptocurrency's technical documentation.\n\n**Please note**: This documentation relates to our updated V2 endpoint, which may be incompatible with our V1 versions. Documentation for deprecated endpoints can be found [the deprecated section](/pro-api-reference/deprecated).\n\n\n**This endpoint is available on the following [API plans](https://coinmarketcap.com/api/pricing/):**\n- Basic\n- Startup\n- Builder\n- Growth\n- Professional\n- Enterprise\n\n<Callout type=\"tip\" title=\"Available with no API key\">Call this endpoint keyless - no API key, no signup. Prefix the path with `/public-api`: `https://pro-api.coinmarketcap.com/public-api/v2/cryptocurrency/info`. See the [Keyless Public API](https://coinmarketcap.com/api/documentation/pro-api-reference/keyless-public-api) for the full list, rate limits, and examples.</Callout>\n\n**Cache / Update frequency:** Static data is updated only as needed, every 30 seconds.  \n**Plan credit use:** 1 call credit per 250 cryptocurrencies returned (rounded up).  \n**CMC equivalent pages:** Cryptocurrency detail page metadata like [coinmarketcap.com/currencies/bitcoin/](https://coinmarketcap.com/currencies/bitcoin/).  ",
+        "description": "Returns all static metadata available for one or more cryptocurrencies. This information includes details like logo, description, official website URL, social links, and links to a cryptocurrency's technical documentation.\n\n**Please note**: This documentation relates to our updated V2 endpoint, which may be incompatible with our V1 versions. Documentation for deprecated endpoints can be found [the deprecated section](/pro-api-reference/deprecated).\n\n\n**This endpoint is available on the following [API plans](https://coinmarketcap.com/api/pricing/):**\n- Basic\n- Startup\n- Builder\n- Growth\n- Professional\n- Enterprise\n\n<Callout type=\"tip\" title=\"Available with no API key\">\n\nCall this endpoint keyless - no API key, no signup. Prefix the path with `/public-api`: `https://pro-api.coinmarketcap.com/public-api/v2/cryptocurrency/info`. See the [Keyless Public API](https://coinmarketcap.com/api/documentation/pro-api-reference/keyless-public-api) for the full list, rate limits, and examples.\n\n</Callout>\n\n**Cache / Update frequency:** Static data is updated only as needed, every 30 seconds.  \n**Plan credit use:** 1 call credit per 250 cryptocurrencies returned (rounded up).  \n**CMC equivalent pages:** Cryptocurrency detail page metadata like [coinmarketcap.com/currencies/bitcoin/](https://coinmarketcap.com/currencies/bitcoin/).  ",
         "parameters": [
           {
             "description": "One or more comma-separated CoinMarketCap cryptocurrency IDs. Example: \"1,2\"",
@@ -896,7 +899,7 @@
         "summary": "Simple Price",
         "operationId": "getV2SimplePrice",
         "x-keyless": true,
-        "description": "Returns a lightweight latest price for one or more cryptocurrencies, with optional inline market cap, 24h volume, 24h change, and freshness timestamp. It is a slimmed-down alternative to [/v3/cryptocurrency/quotes/latest](/pro-api-reference/cryptocurrency#quotes-latest), optimized for the single most common question - \"what is X worth right now\" - without returning the full `quote` object.\n\nYou can look assets up by `id`, `slug`, or `symbol`, and at least one of those is required. The endpoint deliberately does not return supply, rank, market pairs, or descriptive metadata; for any of those, use [/v3/cryptocurrency/quotes/latest](/pro-api-reference/cryptocurrency#quotes-latest) or [/v2/cryptocurrency/info](/pro-api-reference/cryptocurrency#metadata) instead.\n\n  **This endpoint is available on the following [API plans](https://coinmarketcap.com/api/pricing/):**\n  - Basic\n  - Builder\n  - Startup\n  - Growth\n  - Professional\n  - Enterprise\n\n<Callout type=\"tip\" title=\"Available with no API key\">Call this endpoint keyless - no API key, no signup. Prefix the path with `/public-api`: `https://pro-api.coinmarketcap.com/public-api/v2/simple/price`. See the [Keyless Public API](https://coinmarketcap.com/api/documentation/pro-api-reference/keyless-public-api) for the full list, rate limits, and examples.</Callout>\n\n**Cache / Update frequency:** Every 5 seconds for the top 500 cryptocurrencies (`cmc_rank` 1 to 500), and every 15 seconds for the others.  \n**Plan credit use:** 1 call credit per 250 cryptocurrencies returned (rounded up), plus 1 credit per `convert` / `convert_id` option beyond the first. The `include_*` flags do not add credits.",
+        "description": "Returns a lightweight latest price for one or more cryptocurrencies, with optional inline market cap, 24h volume, 24h change, and freshness timestamp. It is a slimmed-down alternative to [/v3/cryptocurrency/quotes/latest](/pro-api-reference/cryptocurrency#quotes-latest), optimized for the single most common question - \"what is X worth right now\" - without returning the full `quote` object.\n\nYou can look assets up by `id`, `slug`, or `symbol`, and at least one of those is required. The endpoint deliberately does not return supply, rank, market pairs, or descriptive metadata; for any of those, use [/v3/cryptocurrency/quotes/latest](/pro-api-reference/cryptocurrency#quotes-latest) or [/v2/cryptocurrency/info](/pro-api-reference/cryptocurrency#metadata) instead.\n\n  **This endpoint is available on the following [API plans](https://coinmarketcap.com/api/pricing/):**\n  - Basic\n  - Builder\n  - Startup\n  - Growth\n  - Professional\n  - Enterprise\n\n<Callout type=\"tip\" title=\"Available with no API key\">\n\nCall this endpoint keyless - no API key, no signup. Prefix the path with `/public-api`: `https://pro-api.coinmarketcap.com/public-api/v2/simple/price`. See the [Keyless Public API](https://coinmarketcap.com/api/documentation/pro-api-reference/keyless-public-api) for the full list, rate limits, and examples.\n\n</Callout>\n\n**Cache / Update frequency:** Every 5 seconds for the top 500 cryptocurrencies (`cmc_rank` 1 to 500), and every 15 seconds for the others.  \n**Plan credit use:** 1 call credit per 250 cryptocurrencies returned (rounded up), plus 1 credit per `convert` / `convert_id` option beyond the first. The `include_*` flags do not add credits.",
         "parameters": [
           {
             "name": "id",
@@ -931,11 +934,10 @@
           {
             "name": "convert",
             "in": "query",
-            "description": "Optionally calculate price in up to 120 fiat or cryptocurrency conversions at once by passing a comma-separated list of symbols. Each conversion beyond the first costs 1 additional call credit and is returned as its own entry in `quotes[]`. Cannot be used with `convert_id`.",
+            "description": "Optionally calculate price in up to 120 fiat or cryptocurrency conversions at once by passing a comma-separated list of symbols. Each conversion beyond the first costs 1 additional call credit and is returned as its own entry in `quotes[]`. Cannot be used with `convert_id`. Defaults to USD when both are omitted.",
             "schema": {
               "type": "string",
               "pattern": "^[0-9A-Za-z$@\\-]+(?:,[0-9A-Za-z$@\\-]+)*$",
-              "default": "USD",
               "example": "USD"
             }
           },
@@ -1086,7 +1088,7 @@
         "summary": "Categories",
         "operationId": "getV1CryptocurrencyCategories",
         "x-keyless": true,
-        "description": "Returns information about all coin categories available on CoinMarketCap. Includes a paginated list of cryptocurrency quotes and metadata from each category.\n\n  **This endpoint is available on the following [API plans](https://coinmarketcap.com/api/pricing/):**\n  - Basic\n  - Builder\n  - Startup\n  - Growth\n  - Professional\n  - Enterprise\n\n<Callout type=\"tip\" title=\"Available with no API key\">Call this endpoint keyless - no API key, no signup. Prefix the path with `/public-api`: `https://pro-api.coinmarketcap.com/public-api/v1/cryptocurrency/categories`. See the [Keyless Public API](https://coinmarketcap.com/api/documentation/pro-api-reference/keyless-public-api) for the full list, rate limits, and examples.</Callout>\n\n**Cache / Update frequency:** Every 5 to 15 minutes.  \n**Plan credit use:** 1 API call credit per request + 1 call credit per 200 cryptocurrencies returned (rounded up) and 1 call credit per `convert` option beyond the first.  \n**CMC equivalent pages:** Our free airdrops page [coinmarketcap.com/cryptocurrency-category/](https://coinmarketcap.com/cryptocurrency-category/).",
+        "description": "Returns information about all coin categories available on CoinMarketCap. Includes a paginated list of cryptocurrency quotes and metadata from each category.\n\n  **This endpoint is available on the following [API plans](https://coinmarketcap.com/api/pricing/):**\n  - Basic\n  - Builder\n  - Startup\n  - Growth\n  - Professional\n  - Enterprise\n\n<Callout type=\"tip\" title=\"Available with no API key\">\n\nCall this endpoint keyless - no API key, no signup. Prefix the path with `/public-api`: `https://pro-api.coinmarketcap.com/public-api/v1/cryptocurrency/categories`. See the [Keyless Public API](https://coinmarketcap.com/api/documentation/pro-api-reference/keyless-public-api) for the full list, rate limits, and examples.\n\n</Callout>\n\n**Cache / Update frequency:** Every 5 to 15 minutes.  \n**Plan credit use:** 1 API call credit per request + 1 call credit per 200 cryptocurrencies returned (rounded up) and 1 call credit per `convert` option beyond the first.  \n**CMC equivalent pages:** Our free airdrops page [coinmarketcap.com/cryptocurrency-category/](https://coinmarketcap.com/cryptocurrency-category/).",
         "parameters": [
           {
             "description": "Optionally offset the start (1-based index) of the paginated list of items to return.",
@@ -1211,7 +1213,7 @@
         "summary": "Category",
         "operationId": "getV1CryptocurrencyCategory",
         "x-keyless": true,
-        "description": "Returns information about a single coin category available on CoinMarketCap. Includes a paginated list of the cryptocurrency quotes and metadata for the category.\n\n  **This endpoint is available on the following [API plans](https://coinmarketcap.com/api/pricing/):**\n  - Basic\n  - Builder\n  - Startup\n  - Growth\n  - Professional\n  - Enterprise\n\n<Callout type=\"tip\" title=\"Available with no API key\">Call this endpoint keyless - no API key, no signup. Prefix the path with `/public-api`: `https://pro-api.coinmarketcap.com/public-api/v1/cryptocurrency/category`. See the [Keyless Public API](https://coinmarketcap.com/api/documentation/pro-api-reference/keyless-public-api) for the full list, rate limits, and examples.</Callout>\n\n**Cache / Update frequency:** For cryptocurrency quotes, every 5 seconds for the top 500 cryptocurrencies (`cmc_rank` 1 to 500) and every 15 seconds for the others. Every 5 to 15 minutes for category statistics.  \n**Plan credit use:** 1 call credit per 250 cryptocurrencies returned (rounded up) and 1 call credit per `convert` option beyond the first.  \n**CMC equivalent pages:** Our Cryptocurrency Category page [coinmarketcap.com/cryptocurrency-category/](https://coinmarketcap.com/cryptocurrency-category/).",
+        "description": "Returns information about a single coin category available on CoinMarketCap. Includes a paginated list of the cryptocurrency quotes and metadata for the category.\n\n  **This endpoint is available on the following [API plans](https://coinmarketcap.com/api/pricing/):**\n  - Basic\n  - Builder\n  - Startup\n  - Growth\n  - Professional\n  - Enterprise\n\n<Callout type=\"tip\" title=\"Available with no API key\">\n\nCall this endpoint keyless - no API key, no signup. Prefix the path with `/public-api`: `https://pro-api.coinmarketcap.com/public-api/v1/cryptocurrency/category`. See the [Keyless Public API](https://coinmarketcap.com/api/documentation/pro-api-reference/keyless-public-api) for the full list, rate limits, and examples.\n\n</Callout>\n\n**Cache / Update frequency:** For cryptocurrency quotes, every 5 seconds for the top 500 cryptocurrencies (`cmc_rank` 1 to 500) and every 15 seconds for the others. Every 5 to 15 minutes for category statistics.  \n**Plan credit use:** 1 call credit per 250 cryptocurrencies returned (rounded up) and 1 call credit per `convert` option beyond the first.  \n**CMC equivalent pages:** Our Cryptocurrency Category page [coinmarketcap.com/cryptocurrency-category/](https://coinmarketcap.com/cryptocurrency-category/).",
         "parameters": [
           {
             "description": "The Category ID. This can be found using the Categories API.",
@@ -1334,7 +1336,7 @@
         "summary": "Exchange ID Map",
         "operationId": "getV1ExchangeMap",
         "x-keyless": true,
-        "description": "Returns a paginated list of all active cryptocurrency exchanges by ID. We recommend using this convenience endpoint to lookup and utilize our unique exchange `id` across all endpoints as typical exchange identifiers may change over time. As a convenience you may pass a comma-separated list of exchanges by `slug` to filter this list to only those you require or the `aux` parameter to slim down the payload.\n\nBy default this endpoint returns exchanges that have at least 1 actively tracked market. You may receive a map of all inactive cryptocurrencies by passing `listing_status=inactive`. You may also receive a map of registered exchanges that are listed but do not yet meet methodology requirements to have tracked markets available via `listing_status=untracked`. Please review **(3) Listing Tiers** in our <a target=\"_blank\" href=\"https://coinmarketcap.com/methodology/\">methodology documentation</a> for additional details on listing states. \n\n**This endpoint is available on the following [API plans](https://coinmarketcap.com/api/pricing/):**\n  - Basic\n  - Builder\n  - Startup\n  - Growth\n  - Professional\n  - Enterprise\n\n<Callout type=\"tip\" title=\"Available with no API key\">Call this endpoint keyless - no API key, no signup. Prefix the path with `/public-api`: `https://pro-api.coinmarketcap.com/public-api/v1/exchange/map`. See the [Keyless Public API](https://coinmarketcap.com/api/documentation/pro-api-reference/keyless-public-api) for the full list, rate limits, and examples.</Callout>\n\n**Cache / Update frequency:** Mapping data is updated only as needed, every 30 seconds.  \n**Plan credit use:** 1 call credit per call.  \n**CMC equivalent pages:** No equivalent, this data is only available via API.  ",
+        "description": "Returns a paginated list of all active cryptocurrency exchanges by ID. We recommend using this convenience endpoint to lookup and utilize our unique exchange `id` across all endpoints as typical exchange identifiers may change over time. As a convenience you may pass a comma-separated list of exchanges by `slug` to filter this list to only those you require or the `aux` parameter to slim down the payload.\n\nBy default this endpoint returns exchanges that have at least 1 actively tracked market. You may receive a map of all inactive cryptocurrencies by passing `listing_status=inactive`. You may also receive a map of registered exchanges that are listed but do not yet meet methodology requirements to have tracked markets available via `listing_status=untracked`. Please review **(3) Listing Tiers** in our <a target=\"_blank\" href=\"https://coinmarketcap.com/methodology/\">methodology documentation</a> for additional details on listing states. \n\n**This endpoint is available on the following [API plans](https://coinmarketcap.com/api/pricing/):**\n  - Basic\n  - Builder\n  - Startup\n  - Growth\n  - Professional\n  - Enterprise\n\n<Callout type=\"tip\" title=\"Available with no API key\">\n\nCall this endpoint keyless - no API key, no signup. Prefix the path with `/public-api`: `https://pro-api.coinmarketcap.com/public-api/v1/exchange/map`. See the [Keyless Public API](https://coinmarketcap.com/api/documentation/pro-api-reference/keyless-public-api) for the full list, rate limits, and examples.\n\n</Callout>\n\n**Cache / Update frequency:** Mapping data is updated only as needed, every 30 seconds.  \n**Plan credit use:** 1 call credit per call.  \n**CMC equivalent pages:** No equivalent, this data is only available via API.  ",
         "parameters": [
           {
             "description": "Only active exchanges are returned by default. Pass `inactive` to get a list of exchanges that are no longer active. Pass `untracked` to get a list of exchanges that are registered but do not currently meet methodology requirements to have active markets tracked. You may pass one or more comma-separated values.",
@@ -1480,10 +1482,10 @@
     },
     "/v2/tools/price-conversion": {
       "get": {
-        "summary": "Price Conversion v2",
+        "summary": "Price Conversion",
         "operationId": "getV2ToolsPriceconversion",
         "x-keyless": true,
-        "description": "Convert an amount of one cryptocurrency or fiat currency into one or more different currencies utilizing the latest market rate for each currency. You may optionally pass a historical timestamp as `time` to convert values based on historical rates (as your API plan supports). \n  \n  **Please note**: This documentation relates to our updated V2 endpoint, which may be incompatible with our V1 versions. Documentation for deprecated endpoints can be found [the deprecated section](/pro-api-reference/deprecated).\n\n\n**Technical Notes**\n- Latest market rate conversions are accurate to 1 minute of specificity. Historical conversions are accurate to 1 minute of specificity outside of non-USD fiat conversions which have 5 minute specificity. \n- You may reference a current list of all supported cryptocurrencies via the [cryptocurrency/map](/pro-api-reference/cryptocurrency#cryptocurrency-id-map) endpoint. This endpoint also returns the supported date ranges for historical conversions via the `first_historical_data` and `last_historical_data` properties.   \n- Conversions are supported in 93 different fiat currencies and 4 precious metals [as outlined here](/guides/standards-and-conventions). Historical fiat conversions are supported as far back as 2013-04-28.\n- A `last_updated` timestamp is included for both your source currency and each conversion currency. This is the timestamp of the closest market rate record referenced for each currency during the conversion.  \n\n**This endpoint is available on the following [API plans](https://coinmarketcap.com/api/pricing/):**\n- Basic (Latest market price conversions)\n- Builder (Latest market price conversions + 1 month historical)\n- Startup (Latest market price conversions + 1 month historical)\n- Growth (Latest market price conversions + 3 months historical)\n- Professional (Latest market price conversions + 12 months historical)\n- Enterprise (Latest market price conversions + up to 6 years historical)\n\n<Callout type=\"tip\" title=\"Available with no API key\">Call this endpoint keyless - no API key, no signup. Prefix the path with `/public-api`: `https://pro-api.coinmarketcap.com/public-api/v2/tools/price-conversion`. See the [Keyless Public API](https://coinmarketcap.com/api/documentation/pro-api-reference/keyless-public-api) for the full list, rate limits, and examples.</Callout>\n\n**Cache / Update frequency:** Every 5 seconds for the rates of the top 500 cryptocurrencies (`cmc_rank` 1 to 500), every 15 seconds for other cryptocurrencies, and every 60 seconds for fiat currency rates.    \n**Plan credit use:** 1 call credit per call and 1 call credit per `convert` option beyond the first.  \n**CMC equivalent pages:** Our cryptocurrency conversion page at [coinmarketcap.com/converter/](https://coinmarketcap.com/converter/).  ",
+        "description": "Convert an amount of one cryptocurrency or fiat currency into one or more different currencies utilizing the latest market rate for each currency. You may optionally pass a historical timestamp as `time` to convert values based on historical rates (as your API plan supports). \n  \n  **Please note**: This documentation relates to our updated V2 endpoint, which may be incompatible with our V1 versions. Documentation for deprecated endpoints can be found [the deprecated section](/pro-api-reference/deprecated).\n\n\n**Technical Notes**\n- Latest market rate conversions are accurate to 1 minute of specificity. Historical conversions are accurate to 1 minute of specificity outside of non-USD fiat conversions which have 5 minute specificity. \n- You may reference a current list of all supported cryptocurrencies via the [cryptocurrency/map](/pro-api-reference/cryptocurrency#cryptocurrency-id-map) endpoint. This endpoint also returns the supported date ranges for historical conversions via the `first_historical_data` and `last_historical_data` properties.   \n- Conversions are supported in 93 different fiat currencies and 4 precious metals [as outlined here](/guides/standards-and-conventions). Historical fiat conversions are supported as far back as 2013-04-28.\n- A `last_updated` timestamp is included for both your source currency and each conversion currency. This is the timestamp of the closest market rate record referenced for each currency during the conversion.  \n\n**This endpoint is available on the following [API plans](https://coinmarketcap.com/api/pricing/):**\n- Basic (Latest market price conversions)\n- Builder (Latest market price conversions + 1 month historical)\n- Startup (Latest market price conversions + 1 month historical)\n- Growth (Latest market price conversions + 3 months historical)\n- Professional (Latest market price conversions + 12 months historical)\n- Enterprise (Latest market price conversions + up to 6 years historical)\n\n<Callout type=\"tip\" title=\"Available with no API key\">\n\nCall this endpoint keyless - no API key, no signup. Prefix the path with `/public-api`: `https://pro-api.coinmarketcap.com/public-api/v2/tools/price-conversion`. See the [Keyless Public API](https://coinmarketcap.com/api/documentation/pro-api-reference/keyless-public-api) for the full list, rate limits, and examples.\n\n</Callout>\n\n**Cache / Update frequency:** Every 5 seconds for the rates of the top 500 cryptocurrencies (`cmc_rank` 1 to 500), every 15 seconds for other cryptocurrencies, and every 60 seconds for fiat currency rates.    \n**Plan credit use:** 1 call credit per call and 1 call credit per `convert` option beyond the first.  \n**CMC equivalent pages:** Our cryptocurrency conversion page at [coinmarketcap.com/converter/](https://coinmarketcap.com/converter/).  ",
         "parameters": [
           {
             "description": "An amount of currency to convert. Example: 10.43",
@@ -1613,7 +1615,7 @@
         "summary": "CMC Crypto Fear and Greed Historical",
         "operationId": "getV3FearandgreedHistorical",
         "x-keyless": true,
-        "description": "Returns a paginated list of all CMC Crypto Fear and Greed values at 12am UTC time. \t\t\t\n\n\n \n  **This endpoint is available on the following [API plans](https://coinmarketcap.com/api/pricing/):**\n  - Basic\n  - Startup\n  - Builder\n  - Growth\n  - Professional\n  - Enterprise\n\n<Callout type=\"tip\" title=\"Available with no API key\">Call this endpoint keyless - no API key, no signup. Prefix the path with `/public-api`: `https://pro-api.coinmarketcap.com/public-api/v3/fear-and-greed/historical`. See the [Keyless Public API](https://coinmarketcap.com/api/documentation/pro-api-reference/keyless-public-api) for the full list, rate limits, and examples.</Callout>\n\n**Cache / Update frequency:** Every 15 seconds.  \n**Plan credit use:** 1 API call credit per request no matter query size.   \n**CMC equivalent pages:** Our CMC Crypto Fear and Greed Index card on https://coinmarketcap.com/charts/.",
+        "description": "Returns a paginated list of all CMC Crypto Fear and Greed values at 12am UTC time. \t\t\t\n\n\n \n  **This endpoint is available on the following [API plans](https://coinmarketcap.com/api/pricing/):**\n  - Basic\n  - Startup\n  - Builder\n  - Growth\n  - Professional\n  - Enterprise\n\n<Callout type=\"tip\" title=\"Available with no API key\">\n\nCall this endpoint keyless - no API key, no signup. Prefix the path with `/public-api`: `https://pro-api.coinmarketcap.com/public-api/v3/fear-and-greed/historical`. See the [Keyless Public API](https://coinmarketcap.com/api/documentation/pro-api-reference/keyless-public-api) for the full list, rate limits, and examples.\n\n</Callout>\n\n**Cache / Update frequency:** Every 15 seconds.  \n**Plan credit use:** 1 API call credit per request no matter query size.   \n**CMC equivalent pages:** Our CMC Crypto Fear and Greed Index card on https://coinmarketcap.com/charts/.",
         "parameters": [
           {
             "description": "Optionally offset the start (1-based index) of the paginated list of items to return.",
@@ -1709,7 +1711,7 @@
         "summary": "CMC Crypto Fear and Greed Latest",
         "operationId": "getV3FearandgreedLatest",
         "x-keyless": true,
-        "description": "Returns the lastest CMC Crypto Fear and Greed value. \t\t\n\n\n \n  **This endpoint is available on the following [API plans](https://coinmarketcap.com/api/pricing/):**\n  - Basic\n  - Startup\n  - Builder\n  - Growth\n  - Professional\n  - Enterprise\n\n<Callout type=\"tip\" title=\"Available with no API key\">Call this endpoint keyless - no API key, no signup. Prefix the path with `/public-api`: `https://pro-api.coinmarketcap.com/public-api/v3/fear-and-greed/latest`. See the [Keyless Public API](https://coinmarketcap.com/api/documentation/pro-api-reference/keyless-public-api) for the full list, rate limits, and examples.</Callout>\n\n**Cache / Update frequency:**  Every 15 minutes.     \n**Plan credit use:** 1 call credit per request.  \n**CMC equivalent pages:** Our CMC Crypto Fear and Greed Index card on https://coinmarketcap.com/charts/.",
+        "description": "Returns the lastest CMC Crypto Fear and Greed value. \t\t\n\n\n \n  **This endpoint is available on the following [API plans](https://coinmarketcap.com/api/pricing/):**\n  - Basic\n  - Startup\n  - Builder\n  - Growth\n  - Professional\n  - Enterprise\n\n<Callout type=\"tip\" title=\"Available with no API key\">\n\nCall this endpoint keyless - no API key, no signup. Prefix the path with `/public-api`: `https://pro-api.coinmarketcap.com/public-api/v3/fear-and-greed/latest`. See the [Keyless Public API](https://coinmarketcap.com/api/documentation/pro-api-reference/keyless-public-api) for the full list, rate limits, and examples.\n\n</Callout>\n\n**Cache / Update frequency:**  Every 15 minutes.     \n**Plan credit use:** 1 call credit per request.  \n**CMC equivalent pages:** Our CMC Crypto Fear and Greed Index card on https://coinmarketcap.com/charts/.",
         "tags": [
           "Global Metrics"
         ],
@@ -1777,12 +1779,328 @@
         }
       }
     },
+    "/v5/derivatives/liquidations-map/cryptocurrency/list": {
+      "get": {
+        "summary": "Liquidation Map Cryptocurrency List",
+        "operationId": "getV5DerivativesLiquidationsMapCryptocurrencyList",
+        "x-keyless": true,
+        "description": "Returns the cryptocurrencies that have a liquidation map, with the number of markets behind each one and the date its history starts. Start here to see which coins you can pass to [/v5/derivatives/liquidations-map/latest](/pro-api-reference/derivatives#liquidation-map-latest). The list is sorted by CoinMarketCap rank.\n\nA liquidation map shows the prices at which open leveraged positions would be liquidated. The levels cover Hyperliquid only, and come from the open positions on-chain (`method` is `exact`).\n\nFor the single markets of a coin, use [/v5/derivatives/liquidations-map/market-pairs/list](/pro-api-reference/derivatives#liquidation-map-market-pairs-list).\n\n  **This endpoint is available on the following [API plans](https://coinmarketcap.com/api/pricing/):**\n  - Basic\n  - Builder\n  - Startup\n  - Growth\n  - Professional\n  - Enterprise\n\n<Callout type=\"tip\" title=\"Available with no API key\">\n\nCall this endpoint keyless - no API key, no signup. Prefix the path with `/public-api`: `https://pro-api.coinmarketcap.com/public-api/v5/derivatives/liquidations-map/cryptocurrency/list`. See the [Keyless Public API](https://coinmarketcap.com/api/documentation/pro-api-reference/keyless-public-api) for the full list, rate limits, and examples.\n\n</Callout>\n\n**Cache / Update frequency:** Every 10 minutes.  \n**Plan credit use:** No credit is used.  \n**CMC equivalent page:** the coin selector on [coinmarketcap.com/charts/liquidation-map/](https://coinmarketcap.com/charts/liquidation-map/)",
+        "parameters": [
+          {
+            "name": "crypto_id",
+            "in": "query",
+            "description": "Optionally filter by one or more comma-separated CoinMarketCap cryptocurrency IDs. Example: `1,1027`. Cannot be combined with `crypto_slug` or `symbol`.",
+            "schema": {
+              "type": "string",
+              "pattern": "^\\d+(?:,\\d+)*$",
+              "example": "1,1027"
+            }
+          },
+          {
+            "name": "crypto_slug",
+            "in": "query",
+            "description": "Alternatively filter by comma-separated cryptocurrency slugs. Example: `bitcoin,ethereum`. Cannot be combined with `crypto_id` or `symbol`.",
+            "schema": {
+              "type": "string",
+              "pattern": "^[0-9a-z-]+(?:,[0-9a-z-]+)*$",
+              "example": "bitcoin,ethereum"
+            }
+          },
+          {
+            "name": "symbol",
+            "in": "query",
+            "description": "Alternatively filter by comma-separated cryptocurrency symbols. Example: `BTC,ETH`. If several coins share a symbol, all of them are matched. Cannot be combined with `crypto_id` or `crypto_slug`.",
+            "schema": {
+              "type": "string",
+              "pattern": "^[0-9A-Za-z$@\\-]+(?:,[0-9A-Za-z$@\\-]+)*$",
+              "example": "BTC,ETH"
+            }
+          },
+          {
+            "name": "method",
+            "in": "query",
+            "description": "`exact` (Hyperliquid) or `all`. Both return the same coins, because `exact` is the only method available.",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "exact",
+                "all"
+              ],
+              "default": "all"
+            }
+          },
+          {
+            "name": "skip_invalid",
+            "in": "query",
+            "description": "Pass `true` to skip identifiers that don't exist and still return the valid ones. When `false`, any such identifier fails the request with `4001`. If every value is invalid, the request still fails with error `4001`.",
+            "schema": {
+              "type": "boolean",
+              "default": false
+            }
+          },
+          {
+            "name": "start",
+            "in": "query",
+            "description": "Optionally offset the start (1-based index) of the paginated list of items to return.",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "default": 1
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "description": "Optionally specify the number of results to return. Use with `start` to page through the list.",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 5000,
+              "default": 100
+            }
+          }
+        ],
+        "tags": [
+          "Derivatives"
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Liquidation_Map_Cryptocurrency_List_-_Response_Model"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTP_Status_400_Error_Object"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTP_Status_401_Error_Object"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTP_Status_403_Error_Object"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTP_Status_429_Error_Object"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTP_Status_500_Error_Object"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v5/derivatives/liquidations-map/market-pairs/list": {
+      "get": {
+        "summary": "Liquidation Map Market Pairs List",
+        "operationId": "getV5DerivativesLiquidationsMapMarketPairsList",
+        "x-keyless": true,
+        "description": "Returns the derivatives markets that have a liquidation map, one object per market, with its exchange and its base and quote currency. Pass a `market_id` from this list to [/v5/derivatives/liquidations-map/latest](/pro-api-reference/derivatives#liquidation-map-latest) to get the liquidation levels of that market alone.\n\nThe list covers Hyperliquid only, where the levels come from the open positions on-chain (`method` is `exact`). You can filter it by base coin. The list is sorted by the CoinMarketCap rank of the base coin, then by `market_id`.\n\n  **This endpoint is available on the following [API plans](https://coinmarketcap.com/api/pricing/):**\n  - Basic\n  - Builder\n  - Startup\n  - Growth\n  - Professional\n  - Enterprise\n\n<Callout type=\"tip\" title=\"Available with no API key\">\n\nCall this endpoint keyless - no API key, no signup. Prefix the path with `/public-api`: `https://pro-api.coinmarketcap.com/public-api/v5/derivatives/liquidations-map/market-pairs/list`. See the [Keyless Public API](https://coinmarketcap.com/api/documentation/pro-api-reference/keyless-public-api) for the full list, rate limits, and examples.\n\n</Callout>\n\n**Cache / Update frequency:** Every 60 seconds.  \n**Plan credit use:** No credit is used.  \n**CMC equivalent page:** the market selector on [coinmarketcap.com/charts/liquidation-map/](https://coinmarketcap.com/charts/liquidation-map/)",
+        "parameters": [
+          {
+            "name": "crypto_id",
+            "in": "query",
+            "description": "Optionally filter by one or more comma-separated CoinMarketCap cryptocurrency IDs of the base coin. Example: `1,1027`. Cannot be combined with `crypto_slug` or `symbol`.",
+            "schema": {
+              "type": "string",
+              "pattern": "^\\d+(?:,\\d+)*$",
+              "example": "1,1027"
+            }
+          },
+          {
+            "name": "crypto_slug",
+            "in": "query",
+            "description": "Alternatively filter by comma-separated cryptocurrency slugs of the base coin. Example: `bitcoin,ethereum`. Cannot be combined with `crypto_id` or `symbol`.",
+            "schema": {
+              "type": "string",
+              "pattern": "^[0-9a-z-]+(?:,[0-9a-z-]+)*$",
+              "example": "bitcoin,ethereum"
+            }
+          },
+          {
+            "name": "symbol",
+            "in": "query",
+            "description": "Alternatively filter by comma-separated cryptocurrency symbols of the base coin. Example: `BTC,ETH`. If several coins share a symbol, all of them are matched. Cannot be combined with `crypto_id` or `crypto_slug`.",
+            "schema": {
+              "type": "string",
+              "pattern": "^[0-9A-Za-z$@\\-]+(?:,[0-9A-Za-z$@\\-]+)*$",
+              "example": "BTC,ETH"
+            }
+          },
+          {
+            "name": "exchange_id",
+            "in": "query",
+            "description": "Optionally filter by one or more comma-separated CoinMarketCap exchange IDs. Example: `8112`. Cannot be combined with `exchange_slug`.",
+            "schema": {
+              "type": "string",
+              "pattern": "^\\d+(?:,\\d+)*$",
+              "example": "8112"
+            }
+          },
+          {
+            "name": "exchange_slug",
+            "in": "query",
+            "description": "Alternatively filter by comma-separated exchange slugs. Example: `hyperliquid`. Cannot be combined with `exchange_id`.",
+            "schema": {
+              "type": "string",
+              "pattern": "^[0-9a-z-]+(?:,[0-9a-z-]+)*$",
+              "example": "hyperliquid"
+            }
+          },
+          {
+            "name": "method",
+            "in": "query",
+            "description": "`exact` (Hyperliquid) or `all`. Both return the same markets, because `exact` is the only method available.",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "exact",
+                "all"
+              ],
+              "default": "all"
+            }
+          },
+          {
+            "name": "skip_invalid",
+            "in": "query",
+            "description": "Pass `true` to skip identifiers that don't exist and still return the valid ones. When `false`, any such identifier fails the request with `4001`. If every value is invalid, the request still fails with error `4001`.",
+            "schema": {
+              "type": "boolean",
+              "default": false
+            }
+          },
+          {
+            "name": "start",
+            "in": "query",
+            "description": "Optionally offset the start (1-based index) of the paginated list of items to return.",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "default": 1
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "description": "Optionally specify the number of results to return. Use with `start` to page through the list.",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 250,
+              "default": 100
+            }
+          }
+        ],
+        "tags": [
+          "Derivatives"
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Liquidation_Map_Market_Pairs_List_-_Response_Model"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTP_Status_400_Error_Object"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTP_Status_401_Error_Object"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTP_Status_403_Error_Object"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTP_Status_429_Error_Object"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTP_Status_500_Error_Object"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/v1/global-metrics/quotes/latest": {
       "get": {
         "summary": "Quotes Latest",
         "operationId": "getV1GlobalmetricsQuotesLatest",
         "x-keyless": true,
-        "description": "Returns the latest global cryptocurrency market metrics. Use the \"convert\" option to return market values in multiple fiat and cryptocurrency conversions in the same call.\n\n**This endpoint is available on the following [API plans](https://coinmarketcap.com/api/pricing/):**\n- Basic\n- Builder\n- Startup\n- Growth\n- Professional\n- Enterprise\n\n<Callout type=\"tip\" title=\"Available with no API key\">Call this endpoint keyless - no API key, no signup. Prefix the path with `/public-api`: `https://pro-api.coinmarketcap.com/public-api/v1/global-metrics/quotes/latest`. See the [Keyless Public API](https://coinmarketcap.com/api/documentation/pro-api-reference/keyless-public-api) for the full list, rate limits, and examples.</Callout>\n\n**Cache / Update frequency:** Every 5 minutes. When `convert` or `convert_id` is a cryptocurrency, its conversion rate updates every 5 seconds for the top 500 cryptocurrencies (`cmc_rank` 1 to 500) and every 15 seconds for the others.   \n**Plan credit use:** 1 call credit per call and 1 call credit per `convert` option beyond the first.   \n**CMC equivalent pages:** The latest aggregate global market stats ticker across all CMC pages like [coinmarketcap.com](https://coinmarketcap.com/).  ",
+        "description": "Returns the latest global cryptocurrency market metrics. Use the \"convert\" option to return market values in multiple fiat and cryptocurrency conversions in the same call.\n\n**This endpoint is available on the following [API plans](https://coinmarketcap.com/api/pricing/):**\n- Basic\n- Builder\n- Startup\n- Growth\n- Professional\n- Enterprise\n\n<Callout type=\"tip\" title=\"Available with no API key\">\n\nCall this endpoint keyless - no API key, no signup. Prefix the path with `/public-api`: `https://pro-api.coinmarketcap.com/public-api/v1/global-metrics/quotes/latest`. See the [Keyless Public API](https://coinmarketcap.com/api/documentation/pro-api-reference/keyless-public-api) for the full list, rate limits, and examples.\n\n</Callout>\n\n**Cache / Update frequency:** Every 5 minutes. When `convert` or `convert_id` is a cryptocurrency, its conversion rate updates every 5 seconds for the top 500 cryptocurrencies (`cmc_rank` 1 to 500) and every 15 seconds for the others.   \n**Plan credit use:** 1 call credit per call and 1 call credit per `convert` option beyond the first.   \n**CMC equivalent pages:** The latest aggregate global market stats ticker across all CMC pages like [coinmarketcap.com](https://coinmarketcap.com/).  ",
         "parameters": [
           {
             "description": "Optionally calculate market quotes in up to 120 currencies at once by passing a comma-separated list of cryptocurrency or fiat currency symbols. Each additional convert option beyond the first requires an additional call credit. A list of supported fiat options can be found [here](/guides/standards-and-conventions). Each conversion is returned in its own \"quote\" object.",
@@ -1975,7 +2293,7 @@
         "tags": [
           "CMC Index"
         ],
-        "description": "Returns an interval of historic CoinMarketCap 100 Index values based on the interval parameter. \t\t\n\n\n \n **This endpoint is available on the following [API plans](https://coinmarketcap.com/api/pricing/):**\n - Basic\n - Startup\n - Builder\n - Growth\n - Professional\n - Enterprise\n\n<Callout type=\"tip\" title=\"Available with no API key\">Call this endpoint keyless - no API key, no signup. Prefix the path with `/public-api`: `https://pro-api.coinmarketcap.com/public-api/v3/index/cmc100-historical`. See the [Keyless Public API](https://coinmarketcap.com/api/documentation/pro-api-reference/keyless-public-api) for the full list, rate limits, and examples.</Callout>\n\n**Cache / Update frequency:** Every 5 minutes.     \n**Plan credit use:** 1 API call credit per request no matter query size.     \n**CMC equivalent pages:** Our CoinMarketCap 100 Index on https://coinmarketcap.com/charts/cmc100/.",
+        "description": "Returns an interval of historic CoinMarketCap 100 Index values based on the interval parameter. \t\t\n\n\n \n **This endpoint is available on the following [API plans](https://coinmarketcap.com/api/pricing/):**\n - Basic\n - Startup\n - Builder\n - Growth\n - Professional\n - Enterprise\n\n<Callout type=\"tip\" title=\"Available with no API key\">\n\nCall this endpoint keyless - no API key, no signup. Prefix the path with `/public-api`: `https://pro-api.coinmarketcap.com/public-api/v3/index/cmc100-historical`. See the [Keyless Public API](https://coinmarketcap.com/api/documentation/pro-api-reference/keyless-public-api) for the full list, rate limits, and examples.\n\n</Callout>\n\n**Cache / Update frequency:** Every 5 minutes.     \n**Plan credit use:** 1 API call credit per request no matter query size.     \n**CMC equivalent pages:** Our CoinMarketCap 100 Index on https://coinmarketcap.com/charts/cmc100/.",
         "operationId": "getV3IndexCMC100Historical",
         "x-keyless": true,
         "summary": "CoinMarketCap 100 Index Historical"
@@ -2048,7 +2366,7 @@
         "tags": [
           "CMC Index"
         ],
-        "description": "Returns the lastest CoinMarketCap 100 Index value, constituents, and constituent weights. \t\t\n\n\n \n **This endpoint is available on the following [API plans](https://coinmarketcap.com/api/pricing/):**\n - Basic\n - Startup\n - Builder\n - Growth\n - Professional\n - Enterprise\n\n<Callout type=\"tip\" title=\"Available with no API key\">Call this endpoint keyless - no API key, no signup. Prefix the path with `/public-api`: `https://pro-api.coinmarketcap.com/public-api/v3/index/cmc100-latest`. See the [Keyless Public API](https://coinmarketcap.com/api/documentation/pro-api-reference/keyless-public-api) for the full list, rate limits, and examples.</Callout>\n\n**Cache / Update frequency:** Every 5 minutes.     \n**Plan credit use:** 1 call credit per API call.     \n**CMC equivalent pages:** Our CoinMarketCap 100 Index on https://coinmarketcap.com/charts/cmc100/.",
+        "description": "Returns the lastest CoinMarketCap 100 Index value, constituents, and constituent weights. \t\t\n\n\n \n **This endpoint is available on the following [API plans](https://coinmarketcap.com/api/pricing/):**\n - Basic\n - Startup\n - Builder\n - Growth\n - Professional\n - Enterprise\n\n<Callout type=\"tip\" title=\"Available with no API key\">\n\nCall this endpoint keyless - no API key, no signup. Prefix the path with `/public-api`: `https://pro-api.coinmarketcap.com/public-api/v3/index/cmc100-latest`. See the [Keyless Public API](https://coinmarketcap.com/api/documentation/pro-api-reference/keyless-public-api) for the full list, rate limits, and examples.\n\n</Callout>\n\n**Cache / Update frequency:** Every 5 minutes.     \n**Plan credit use:** 1 call credit per API call.     \n**CMC equivalent pages:** Our CoinMarketCap 100 Index on https://coinmarketcap.com/charts/cmc100/.",
         "operationId": "getV3IndexCMC100Latest",
         "x-keyless": true,
         "summary": "CoinMarketCap 100 Index Latest"
@@ -2159,7 +2477,7 @@
         "tags": [
           "CMC Index"
         ],
-        "description": "Returns an interval of historic CoinMarketCap 20 Index values based on the interval parameter. \t\t\n\n\n \n **This endpoint is available on the following [API plans](https://coinmarketcap.com/api/pricing/):**\n - Basic\n - Startup\n - Builder\n - Growth\n - Professional\n - Enterprise\n\n<Callout type=\"tip\" title=\"Available with no API key\">Call this endpoint keyless - no API key, no signup. Prefix the path with `/public-api`: `https://pro-api.coinmarketcap.com/public-api/v3/index/cmc20-historical`. See the [Keyless Public API](https://coinmarketcap.com/api/documentation/pro-api-reference/keyless-public-api) for the full list, rate limits, and examples.</Callout>\n\n**Cache / Update frequency:** Every 5 minutes.     \n**Plan credit use:** 1 API call credit per request no matter query size.     \n**CMC equivalent pages:** Our CoinMarketCap 20 Index on https://coinmarketcap.com/charts/cmc20/.",
+        "description": "Returns an interval of historic CoinMarketCap 20 Index values based on the interval parameter. \t\t\n\n\n \n **This endpoint is available on the following [API plans](https://coinmarketcap.com/api/pricing/):**\n - Basic\n - Startup\n - Builder\n - Growth\n - Professional\n - Enterprise\n\n<Callout type=\"tip\" title=\"Available with no API key\">\n\nCall this endpoint keyless - no API key, no signup. Prefix the path with `/public-api`: `https://pro-api.coinmarketcap.com/public-api/v3/index/cmc20-historical`. See the [Keyless Public API](https://coinmarketcap.com/api/documentation/pro-api-reference/keyless-public-api) for the full list, rate limits, and examples.\n\n</Callout>\n\n**Cache / Update frequency:** Every 5 minutes.     \n**Plan credit use:** 1 API call credit per request no matter query size.     \n**CMC equivalent pages:** Our CoinMarketCap 20 Index on https://coinmarketcap.com/charts/cmc20/.",
         "operationId": "getV3IndexCMC20Historical",
         "x-keyless": true,
         "summary": "CoinMarketCap 20 Index Historical"
@@ -2232,7 +2550,7 @@
         "tags": [
           "CMC Index"
         ],
-        "description": "Returns the lastest CoinMarketCap 20 Index value, constituents, and constituent weights. \t\t\n\n\n \n **This endpoint is available on the following [API plans](https://coinmarketcap.com/api/pricing/):**\n - Basic\n - Startup\n - Builder\n - Growth\n - Professional\n - Enterprise\n\n<Callout type=\"tip\" title=\"Available with no API key\">Call this endpoint keyless - no API key, no signup. Prefix the path with `/public-api`: `https://pro-api.coinmarketcap.com/public-api/v3/index/cmc20-latest`. See the [Keyless Public API](https://coinmarketcap.com/api/documentation/pro-api-reference/keyless-public-api) for the full list, rate limits, and examples.</Callout>\n\n**Cache / Update frequency:** Every 5 minutes.     \n**Plan credit use:** 1 call credit per API call.     \n**CMC equivalent pages:** Our CoinMarketCap 20 Index on https://coinmarketcap.com/charts/cmc20/.",
+        "description": "Returns the lastest CoinMarketCap 20 Index value, constituents, and constituent weights. \t\t\n\n\n \n **This endpoint is available on the following [API plans](https://coinmarketcap.com/api/pricing/):**\n - Basic\n - Startup\n - Builder\n - Growth\n - Professional\n - Enterprise\n\n<Callout type=\"tip\" title=\"Available with no API key\">\n\nCall this endpoint keyless - no API key, no signup. Prefix the path with `/public-api`: `https://pro-api.coinmarketcap.com/public-api/v3/index/cmc20-latest`. See the [Keyless Public API](https://coinmarketcap.com/api/documentation/pro-api-reference/keyless-public-api) for the full list, rate limits, and examples.\n\n</Callout>\n\n**Cache / Update frequency:** Every 5 minutes.     \n**Plan credit use:** 1 call credit per API call.     \n**CMC equivalent pages:** Our CoinMarketCap 20 Index on https://coinmarketcap.com/charts/cmc20/.",
         "operationId": "getV3IndexCMC20Latest",
         "x-keyless": true,
         "summary": "CoinMarketCap 20 Index Latest"
@@ -2244,7 +2562,7 @@
           "Token"
         ],
         "summary": "Pairs Listings Latest",
-        "description": "Returns a paginated list of all active dex spot pairs with latest market data. Use the \"convert\" option to return market values in multiple fiat and cryptocurrency conversions in the same call.\n\n  **This endpoint is available on the following [API plans](https://coinmarketcap.com/api/pricing/):**\n  - Basic\n  - Builder\n  - Startup\n  - Growth\n  - Professional\n  - Enterprise\n\n<Callout type=\"tip\" title=\"Available with no API key\">Call this endpoint keyless - no API key, no signup. Prefix the path with `/public-api`: `https://pro-api.coinmarketcap.com/public-api/v4/dex/spot-pairs/latest`. See the [Keyless Public API](https://coinmarketcap.com/api/documentation/pro-api-reference/keyless-public-api) for the full list, rate limits, and examples.</Callout>",
+        "description": "Returns a paginated list of all active dex spot pairs with latest market data. Use the \"convert\" option to return market values in multiple fiat and cryptocurrency conversions in the same call.\n\n  **This endpoint is available on the following [API plans](https://coinmarketcap.com/api/pricing/):**\n  - Basic\n  - Builder\n  - Startup\n  - Growth\n  - Professional\n  - Enterprise\n\n<Callout type=\"tip\" title=\"Available with no API key\">\n\nCall this endpoint keyless - no API key, no signup. Prefix the path with `/public-api`: `https://pro-api.coinmarketcap.com/public-api/v4/dex/spot-pairs/latest`. See the [Keyless Public API](https://coinmarketcap.com/api/documentation/pro-api-reference/keyless-public-api) for the full list, rate limits, and examples.\n\n</Callout>",
         "operationId": "getSpotPairsLatest",
         "x-keyless": true,
         "parameters": [
@@ -2525,7 +2843,7 @@
           "Token"
         ],
         "summary": "Quotes Latest",
-        "description": "Returns the latest market quote for 1 or more spot pairs. Use the \"convert\" option to return market values in multiple fiat and cryptocurrency conversions in the same call.\n\n  **This endpoint is available on the following [API plans](https://coinmarketcap.com/api/pricing/):**\n  - Basic\n  - Builder\n  - Startup\n  - Growth\n  - Professional\n  - Enterprise\n\n<Callout type=\"tip\" title=\"Available with no API key\">Call this endpoint keyless - no API key, no signup. Prefix the path with `/public-api`: `https://pro-api.coinmarketcap.com/public-api/v4/dex/pairs/quotes/latest`. See the [Keyless Public API](https://coinmarketcap.com/api/documentation/pro-api-reference/keyless-public-api) for the full list, rate limits, and examples.</Callout>",
+        "description": "Returns the latest market quote for 1 or more spot pairs. Use the \"convert\" option to return market values in multiple fiat and cryptocurrency conversions in the same call.\n\n  **This endpoint is available on the following [API plans](https://coinmarketcap.com/api/pricing/):**\n  - Basic\n  - Builder\n  - Startup\n  - Growth\n  - Professional\n  - Enterprise\n\n<Callout type=\"tip\" title=\"Available with no API key\">\n\nCall this endpoint keyless - no API key, no signup. Prefix the path with `/public-api`: `https://pro-api.coinmarketcap.com/public-api/v4/dex/pairs/quotes/latest`. See the [Keyless Public API](https://coinmarketcap.com/api/documentation/pro-api-reference/keyless-public-api) for the full list, rate limits, and examples.\n\n</Callout>",
         "operationId": "getLatestPairsQuotes",
         "x-keyless": true,
         "parameters": [
@@ -2617,7 +2935,7 @@
           "OHLCV"
         ],
         "summary": "Get K-line points",
-        "description": "Get K-line price points for a token.\n\nResponse Format: Each point is an array with 3 elements:\n- **[0]** price: Token price\n- **[1]** volume: Trading volume\n- **[2]** timestamp: UNIX timestamp (seconds)\n\nExample: ``[[1.23, 50000, 1705363200], ...]``\n\n  **This endpoint is available on the following [API plans](https://coinmarketcap.com/api/pricing/):**\n  - Basic\n  - Builder\n  - Startup\n  - Growth\n  - Professional\n  - Enterprise\n\n<Callout type=\"tip\" title=\"Available with no API key\">Call this endpoint keyless - no API key, no signup. Prefix the path with `/public-api`: `https://pro-api.coinmarketcap.com/public-api/v1/k-line/points`. See the [Keyless Public API](https://coinmarketcap.com/api/documentation/pro-api-reference/keyless-public-api) for the full list, rate limits, and examples.</Callout>",
+        "description": "Get K-line price points for a token.\n\nResponse Format: Each point is an array with 3 elements:\n- **[0]** price: Token price\n- **[1]** volume: Trading volume\n- **[2]** timestamp: UNIX timestamp (seconds)\n\nExample: ``[[1.23, 50000, 1705363200], ...]``\n\n  **This endpoint is available on the following [API plans](https://coinmarketcap.com/api/pricing/):**\n  - Basic\n  - Builder\n  - Startup\n  - Growth\n  - Professional\n  - Enterprise\n\n<Callout type=\"tip\" title=\"Available with no API key\">\n\nCall this endpoint keyless - no API key, no signup. Prefix the path with `/public-api`: `https://pro-api.coinmarketcap.com/public-api/v1/k-line/points`. See the [Keyless Public API](https://coinmarketcap.com/api/documentation/pro-api-reference/keyless-public-api) for the full list, rate limits, and examples.\n\n</Callout>",
         "operationId": "getKlinePoints",
         "x-keyless": true,
         "parameters": [
@@ -2717,7 +3035,7 @@
           "OHLCV"
         ],
         "summary": "Get K-line candles",
-        "description": "Get K-line candle (OHLCV) data for a token.\n\nResponse Format: Each candle is an array with 7 elements:\n- **[0]** open: Opening price\n- **[1]** high: Highest price\n- **[2]** low: Lowest price\n- **[3]** close: Closing price\n- **[4]** volume: Trading volume\n- **[5]** timestamp: UNIX timestamp (seconds)\n- **[6]** traders: Number of unique traders\n\nExample: ``[[1.23, 1.45, 1.20, 1.40, 50000, 1705363200, 128], ...]``\n\n  **This endpoint is available on the following [API plans](https://coinmarketcap.com/api/pricing/):**\n  - Basic\n  - Builder\n  - Startup\n  - Growth\n  - Professional\n  - Enterprise\n\n<Callout type=\"tip\" title=\"Available with no API key\">Call this endpoint keyless - no API key, no signup. Prefix the path with `/public-api`: `https://pro-api.coinmarketcap.com/public-api/v1/k-line/candles`. See the [Keyless Public API](https://coinmarketcap.com/api/documentation/pro-api-reference/keyless-public-api) for the full list, rate limits, and examples.</Callout>",
+        "description": "Get K-line candle (OHLCV) data for a token.\n\nResponse Format: Each candle is an array with 7 elements:\n- **[0]** open: Opening price\n- **[1]** high: Highest price\n- **[2]** low: Lowest price\n- **[3]** close: Closing price\n- **[4]** volume: Trading volume\n- **[5]** timestamp: UNIX timestamp (seconds)\n- **[6]** traders: Number of unique traders\n\nExample: ``[[1.23, 1.45, 1.20, 1.40, 50000, 1705363200, 128], ...]``\n\n  **This endpoint is available on the following [API plans](https://coinmarketcap.com/api/pricing/):**\n  - Basic\n  - Builder\n  - Startup\n  - Growth\n  - Professional\n  - Enterprise\n\n<Callout type=\"tip\" title=\"Available with no API key\">\n\nCall this endpoint keyless - no API key, no signup. Prefix the path with `/public-api`: `https://pro-api.coinmarketcap.com/public-api/v1/k-line/candles`. See the [Keyless Public API](https://coinmarketcap.com/api/documentation/pro-api-reference/keyless-public-api) for the full list, rate limits, and examples.\n\n</Callout>",
         "operationId": "getKlineCandles",
         "x-keyless": true,
         "parameters": [
@@ -2817,7 +3135,7 @@
           "Token"
         ],
         "summary": "Get token detail",
-        "description": "Get detailed information for a specific token\n\n  **This endpoint is available on the following [API plans](https://coinmarketcap.com/api/pricing/):**\n  - Basic\n  - Builder\n  - Startup\n  - Growth\n  - Professional\n  - Enterprise\n\n<Callout type=\"tip\" title=\"Available with no API key\">Call this endpoint keyless - no API key, no signup. Prefix the path with `/public-api`: `https://pro-api.coinmarketcap.com/public-api/v1/dex/token`. See the [Keyless Public API](https://coinmarketcap.com/api/documentation/pro-api-reference/keyless-public-api) for the full list, rate limits, and examples.</Callout>",
+        "description": "Get detailed information for a specific token\n\n  **This endpoint is available on the following [API plans](https://coinmarketcap.com/api/pricing/):**\n  - Basic\n  - Builder\n  - Startup\n  - Growth\n  - Professional\n  - Enterprise\n\n<Callout type=\"tip\" title=\"Available with no API key\">\n\nCall this endpoint keyless - no API key, no signup. Prefix the path with `/public-api`: `https://pro-api.coinmarketcap.com/public-api/v1/dex/token`. See the [Keyless Public API](https://coinmarketcap.com/api/documentation/pro-api-reference/keyless-public-api) for the full list, rate limits, and examples.\n\n</Callout>",
         "operationId": "getToken",
         "x-keyless": true,
         "parameters": [
@@ -2860,7 +3178,7 @@
           "Token"
         ],
         "summary": "Get token price",
-        "description": "Get current price for a specific token\n\n  **This endpoint is available on the following [API plans](https://coinmarketcap.com/api/pricing/):**\n  - Basic\n  - Builder\n  - Startup\n  - Growth\n  - Professional\n  - Enterprise\n\n<Callout type=\"tip\" title=\"Available with no API key\">Call this endpoint keyless - no API key, no signup. Prefix the path with `/public-api`: `https://pro-api.coinmarketcap.com/public-api/v1/dex/token/price`. See the [Keyless Public API](https://coinmarketcap.com/api/documentation/pro-api-reference/keyless-public-api) for the full list, rate limits, and examples.</Callout>",
+        "description": "Get current price for a specific token\n\n  **This endpoint is available on the following [API plans](https://coinmarketcap.com/api/pricing/):**\n  - Basic\n  - Builder\n  - Startup\n  - Growth\n  - Professional\n  - Enterprise\n\n<Callout type=\"tip\" title=\"Available with no API key\">\n\nCall this endpoint keyless - no API key, no signup. Prefix the path with `/public-api`: `https://pro-api.coinmarketcap.com/public-api/v1/dex/token/price`. See the [Keyless Public API](https://coinmarketcap.com/api/documentation/pro-api-reference/keyless-public-api) for the full list, rate limits, and examples.\n\n</Callout>",
         "operationId": "getTokenPrice",
         "x-keyless": true,
         "parameters": [
@@ -2903,7 +3221,7 @@
           "Token"
         ],
         "summary": "Get token pools",
-        "description": "Get all pools for a specific token\n\n  **This endpoint is available on the following [API plans](https://coinmarketcap.com/api/pricing/):**\n  - Basic\n  - Builder\n  - Startup\n  - Growth\n  - Professional\n  - Enterprise\n\n<Callout type=\"tip\" title=\"Available with no API key\">Call this endpoint keyless - no API key, no signup. Prefix the path with `/public-api`: `https://pro-api.coinmarketcap.com/public-api/v1/dex/token/pools`. See the [Keyless Public API](https://coinmarketcap.com/api/documentation/pro-api-reference/keyless-public-api) for the full list, rate limits, and examples.</Callout>",
+        "description": "Get all pools for a specific token\n\n  **This endpoint is available on the following [API plans](https://coinmarketcap.com/api/pricing/):**\n  - Basic\n  - Builder\n  - Startup\n  - Growth\n  - Professional\n  - Enterprise\n\n<Callout type=\"tip\" title=\"Available with no API key\">\n\nCall this endpoint keyless - no API key, no signup. Prefix the path with `/public-api`: `https://pro-api.coinmarketcap.com/public-api/v1/dex/token/pools`. See the [Keyless Public API](https://coinmarketcap.com/api/documentation/pro-api-reference/keyless-public-api) for the full list, rate limits, and examples.\n\n</Callout>",
         "operationId": "getTokenPools",
         "x-keyless": true,
         "parameters": [
@@ -2956,7 +3274,7 @@
           "Token"
         ],
         "summary": "Query token liquidity",
-        "description": "Get liquidity information for a specific token\n\n  **This endpoint is available on the following [API plans](https://coinmarketcap.com/api/pricing/):**\n  - Basic\n  - Builder\n  - Startup\n  - Growth\n  - Professional\n  - Enterprise\n\n<Callout type=\"tip\" title=\"Available with no API key\">Call this endpoint keyless - no API key, no signup. Prefix the path with `/public-api`: `https://pro-api.coinmarketcap.com/public-api/v1/dex/token-liquidity/query`. See the [Keyless Public API](https://coinmarketcap.com/api/documentation/pro-api-reference/keyless-public-api) for the full list, rate limits, and examples.</Callout>",
+        "description": "Get liquidity information for a specific token\n\n  **This endpoint is available on the following [API plans](https://coinmarketcap.com/api/pricing/):**\n  - Basic\n  - Builder\n  - Startup\n  - Growth\n  - Professional\n  - Enterprise\n\n<Callout type=\"tip\" title=\"Available with no API key\">\n\nCall this endpoint keyless - no API key, no signup. Prefix the path with `/public-api`: `https://pro-api.coinmarketcap.com/public-api/v1/dex/token-liquidity/query`. See the [Keyless Public API](https://coinmarketcap.com/api/documentation/pro-api-reference/keyless-public-api) for the full list, rate limits, and examples.\n\n</Callout>",
         "operationId": "queryTokenLiquidity",
         "x-keyless": true,
         "parameters": [
@@ -3037,7 +3355,7 @@
           "Token"
         ],
         "summary": "Get swap list",
-        "description": "Get swap/trade history for a token\n\n  **This endpoint is available on the following [API plans](https://coinmarketcap.com/api/pricing/):**\n  - Basic\n  - Builder\n  - Startup\n  - Growth\n  - Professional\n  - Enterprise\n\n<Callout type=\"tip\" title=\"Available with no API key\">Call this endpoint keyless - no API key, no signup. Prefix the path with `/public-api`: `https://pro-api.coinmarketcap.com/public-api/v1/dex/tokens/transactions`. See the [Keyless Public API](https://coinmarketcap.com/api/documentation/pro-api-reference/keyless-public-api) for the full list, rate limits, and examples.</Callout>",
+        "description": "Get swap/trade history for a token\n\n  **This endpoint is available on the following [API plans](https://coinmarketcap.com/api/pricing/):**\n  - Basic\n  - Builder\n  - Startup\n  - Growth\n  - Professional\n  - Enterprise\n\n<Callout type=\"tip\" title=\"Available with no API key\">\n\nCall this endpoint keyless - no API key, no signup. Prefix the path with `/public-api`: `https://pro-api.coinmarketcap.com/public-api/v1/dex/tokens/transactions`. See the [Keyless Public API](https://coinmarketcap.com/api/documentation/pro-api-reference/keyless-public-api) for the full list, rate limits, and examples.\n\n</Callout>",
         "operationId": "getSwapList",
         "x-keyless": true,
         "parameters": [
@@ -3196,7 +3514,7 @@
           "Token"
         ],
         "summary": "Get security detail",
-        "description": "Get security audit information for a token\n\n  **This endpoint is available on the following [API plans](https://coinmarketcap.com/api/pricing/):**\n  - Basic\n  - Builder\n  - Startup\n  - Growth\n  - Professional\n  - Enterprise\n\n<Callout type=\"tip\" title=\"Available with no API key\">Call this endpoint keyless - no API key, no signup. Prefix the path with `/public-api`: `https://pro-api.coinmarketcap.com/public-api/v1/dex/security/detail`. See the [Keyless Public API](https://coinmarketcap.com/api/documentation/pro-api-reference/keyless-public-api) for the full list, rate limits, and examples.</Callout>",
+        "description": "Get security audit information for a token\n\n  **This endpoint is available on the following [API plans](https://coinmarketcap.com/api/pricing/):**\n  - Basic\n  - Builder\n  - Startup\n  - Growth\n  - Professional\n  - Enterprise\n\n<Callout type=\"tip\" title=\"Available with no API key\">\n\nCall this endpoint keyless - no API key, no signup. Prefix the path with `/public-api`: `https://pro-api.coinmarketcap.com/public-api/v1/dex/security/detail`. See the [Keyless Public API](https://coinmarketcap.com/api/documentation/pro-api-reference/keyless-public-api) for the full list, rate limits, and examples.\n\n</Callout>",
         "operationId": "getSecurityDetail",
         "x-keyless": true,
         "parameters": [
@@ -3239,7 +3557,7 @@
           "Token"
         ],
         "summary": "Search tokens",
-        "description": "Search for tokens by keyword\n\n  **This endpoint is available on the following [API plans](https://coinmarketcap.com/api/pricing/):**\n  - Basic\n  - Builder\n  - Startup\n  - Growth\n  - Professional\n  - Enterprise\n\n<Callout type=\"tip\" title=\"Available with no API key\">Call this endpoint keyless - no API key, no signup. Prefix the path with `/public-api`: `https://pro-api.coinmarketcap.com/public-api/v1/dex/search`. See the [Keyless Public API](https://coinmarketcap.com/api/documentation/pro-api-reference/keyless-public-api) for the full list, rate limits, and examples.</Callout>",
+        "description": "Search for tokens by keyword\n\n  **This endpoint is available on the following [API plans](https://coinmarketcap.com/api/pricing/):**\n  - Basic\n  - Builder\n  - Startup\n  - Growth\n  - Professional\n  - Enterprise\n\n<Callout type=\"tip\" title=\"Available with no API key\">\n\nCall this endpoint keyless - no API key, no signup. Prefix the path with `/public-api`: `https://pro-api.coinmarketcap.com/public-api/v1/dex/search`. See the [Keyless Public API](https://coinmarketcap.com/api/documentation/pro-api-reference/keyless-public-api) for the full list, rate limits, and examples.\n\n</Callout>",
         "operationId": "search",
         "x-keyless": true,
         "parameters": [
@@ -3310,7 +3628,7 @@
           "Platform"
         ],
         "summary": "Get platform list",
-        "description": "Get list of all supported platforms\n\n  **This endpoint is available on the following [API plans](https://coinmarketcap.com/api/pricing/):**\n  - Basic\n  - Builder\n  - Startup\n  - Growth\n  - Professional\n  - Enterprise\n\n<Callout type=\"tip\" title=\"Available with no API key\">Call this endpoint keyless - no API key, no signup. Prefix the path with `/public-api`: `https://pro-api.coinmarketcap.com/public-api/v1/dex/platform/list`. See the [Keyless Public API](https://coinmarketcap.com/api/documentation/pro-api-reference/keyless-public-api) for the full list, rate limits, and examples.</Callout>",
+        "description": "Get list of all supported platforms\n\n  **This endpoint is available on the following [API plans](https://coinmarketcap.com/api/pricing/):**\n  - Basic\n  - Builder\n  - Startup\n  - Growth\n  - Professional\n  - Enterprise\n\n<Callout type=\"tip\" title=\"Available with no API key\">\n\nCall this endpoint keyless - no API key, no signup. Prefix the path with `/public-api`: `https://pro-api.coinmarketcap.com/public-api/v1/dex/platform/list`. See the [Keyless Public API](https://coinmarketcap.com/api/documentation/pro-api-reference/keyless-public-api) for the full list, rate limits, and examples.\n\n</Callout>",
         "operationId": "getPlatformList",
         "x-keyless": true,
         "responses": {
@@ -3333,7 +3651,7 @@
           "Platform"
         ],
         "summary": "Get platform detail",
-        "description": "Get detailed information for a specific platform\n\n  **This endpoint is available on the following [API plans](https://coinmarketcap.com/api/pricing/):**\n  - Basic\n  - Builder\n  - Startup\n  - Growth\n  - Professional\n  - Enterprise\n\n<Callout type=\"tip\" title=\"Available with no API key\">Call this endpoint keyless - no API key, no signup. Prefix the path with `/public-api`: `https://pro-api.coinmarketcap.com/public-api/v1/dex/platform/detail`. See the [Keyless Public API](https://coinmarketcap.com/api/documentation/pro-api-reference/keyless-public-api) for the full list, rate limits, and examples.</Callout>",
+        "description": "Get detailed information for a specific platform\n\n  **This endpoint is available on the following [API plans](https://coinmarketcap.com/api/pricing/):**\n  - Basic\n  - Builder\n  - Startup\n  - Growth\n  - Professional\n  - Enterprise\n\n<Callout type=\"tip\" title=\"Available with no API key\">\n\nCall this endpoint keyless - no API key, no signup. Prefix the path with `/public-api`: `https://pro-api.coinmarketcap.com/public-api/v1/dex/platform/detail`. See the [Keyless Public API](https://coinmarketcap.com/api/documentation/pro-api-reference/keyless-public-api) for the full list, rate limits, and examples.\n\n</Callout>",
         "operationId": "getPlatformDetail",
         "x-keyless": true,
         "parameters": [
@@ -3367,7 +3685,7 @@
           "Token"
         ],
         "summary": "Get liquidity change list",
-        "description": "Get liquidity change history for a token\n\n  **This endpoint is available on the following [API plans](https://coinmarketcap.com/api/pricing/):**\n  - Basic\n  - Builder\n  - Startup\n  - Growth\n  - Professional\n  - Enterprise\n\n<Callout type=\"tip\" title=\"Available with no API key\">Call this endpoint keyless - no API key, no signup. Prefix the path with `/public-api`: `https://pro-api.coinmarketcap.com/public-api/v1/dex/liquidity-change/list`. See the [Keyless Public API](https://coinmarketcap.com/api/documentation/pro-api-reference/keyless-public-api) for the full list, rate limits, and examples.</Callout>",
+        "description": "Get liquidity change history for a token\n\n  **This endpoint is available on the following [API plans](https://coinmarketcap.com/api/pricing/):**\n  - Basic\n  - Builder\n  - Startup\n  - Growth\n  - Professional\n  - Enterprise\n\n<Callout type=\"tip\" title=\"Available with no API key\">\n\nCall this endpoint keyless - no API key, no signup. Prefix the path with `/public-api`: `https://pro-api.coinmarketcap.com/public-api/v1/dex/liquidity-change/list`. See the [Keyless Public API](https://coinmarketcap.com/api/documentation/pro-api-reference/keyless-public-api) for the full list, rate limits, and examples.\n\n</Callout>",
         "operationId": "getLiquidityChangeList",
         "x-keyless": true,
         "parameters": [
@@ -3504,7 +3822,7 @@
           "Holder"
         ],
         "summary": "Get holders list",
-        "description": "Get detailed information for holders list\n\n  **This endpoint is available on the following [API plans](https://coinmarketcap.com/api/pricing/):**\n  - Basic\n  - Builder\n  - Startup\n  - Growth\n  - Professional\n  - Enterprise\n\n<Callout type=\"tip\" title=\"Available with no API key\">Call this endpoint keyless - no API key, no signup. Prefix the path with `/public-api`: `https://pro-api.coinmarketcap.com/public-api/v1/dex/holders/list`. See the [Keyless Public API](https://coinmarketcap.com/api/documentation/pro-api-reference/keyless-public-api) for the full list, rate limits, and examples.</Callout>",
+        "description": "Get detailed information for holders list\n\n  **This endpoint is available on the following [API plans](https://coinmarketcap.com/api/pricing/):**\n  - Basic\n  - Builder\n  - Startup\n  - Growth\n  - Professional\n  - Enterprise\n\n<Callout type=\"tip\" title=\"Available with no API key\">\n\nCall this endpoint keyless - no API key, no signup. Prefix the path with `/public-api`: `https://pro-api.coinmarketcap.com/public-api/v1/dex/holders/list`. See the [Keyless Public API](https://coinmarketcap.com/api/documentation/pro-api-reference/keyless-public-api) for the full list, rate limits, and examples.\n\n</Callout>",
         "operationId": "getHolders",
         "x-keyless": true,
         "requestBody": {
@@ -3537,7 +3855,7 @@
           "Holder"
         ],
         "summary": "Get holder detail",
-        "description": "Get detailed information for holders detail\n\n  **This endpoint is available on the following [API plans](https://coinmarketcap.com/api/pricing/):**\n  - Basic\n  - Builder\n  - Startup\n  - Growth\n  - Professional\n  - Enterprise\n\n<Callout type=\"tip\" title=\"Available with no API key\">Call this endpoint keyless - no API key, no signup. Prefix the path with `/public-api`: `https://pro-api.coinmarketcap.com/public-api/v1/dex/holders/detail`. See the [Keyless Public API](https://coinmarketcap.com/api/documentation/pro-api-reference/keyless-public-api) for the full list, rate limits, and examples.</Callout>",
+        "description": "Get detailed information for holders detail\n\n  **This endpoint is available on the following [API plans](https://coinmarketcap.com/api/pricing/):**\n  - Basic\n  - Builder\n  - Startup\n  - Growth\n  - Professional\n  - Enterprise\n\n<Callout type=\"tip\" title=\"Available with no API key\">\n\nCall this endpoint keyless - no API key, no signup. Prefix the path with `/public-api`: `https://pro-api.coinmarketcap.com/public-api/v1/dex/holders/detail`. See the [Keyless Public API](https://coinmarketcap.com/api/documentation/pro-api-reference/keyless-public-api) for the full list, rate limits, and examples.\n\n</Callout>",
         "operationId": "getHolderDetail",
         "x-keyless": true,
         "requestBody": {
@@ -3570,7 +3888,7 @@
           "Holder"
         ],
         "summary": "Get holder count",
-        "description": "Get detailed information for holders count\n\n  **This endpoint is available on the following [API plans](https://coinmarketcap.com/api/pricing/):**\n  - Basic\n  - Builder\n  - Startup\n  - Growth\n  - Professional\n  - Enterprise\n\n<Callout type=\"tip\" title=\"Available with no API key\">Call this endpoint keyless - no API key, no signup. Prefix the path with `/public-api`: `https://pro-api.coinmarketcap.com/public-api/v1/dex/holders/count`. See the [Keyless Public API](https://coinmarketcap.com/api/documentation/pro-api-reference/keyless-public-api) for the full list, rate limits, and examples.</Callout>",
+        "description": "Get detailed information for holders count\n\n  **This endpoint is available on the following [API plans](https://coinmarketcap.com/api/pricing/):**\n  - Basic\n  - Builder\n  - Startup\n  - Growth\n  - Professional\n  - Enterprise\n\n<Callout type=\"tip\" title=\"Available with no API key\">\n\nCall this endpoint keyless - no API key, no signup. Prefix the path with `/public-api`: `https://pro-api.coinmarketcap.com/public-api/v1/dex/holders/count`. See the [Keyless Public API](https://coinmarketcap.com/api/documentation/pro-api-reference/keyless-public-api) for the full list, rate limits, and examples.\n\n</Callout>",
         "operationId": "getHolderCount",
         "x-keyless": true,
         "parameters": [
@@ -3610,7 +3928,7 @@
         "summary": "Altcoin Season Index Latest",
         "operationId": "getV1AltcoinSeasonIndexLatest",
         "x-keyless": true,
-        "description": "Returns the latest Altcoin Season Index snapshot with yearly high/low statistics. Index scale 0-100; values above 75 suggest altcoin season, below 25 suggest Bitcoin season.\n\n  **This endpoint is available on the following [API plans](https://coinmarketcap.com/api/pricing/):**\n  - Basic\n  - Builder\n  - Startup\n  - Growth\n  - Professional\n  - Enterprise\n\n<Callout type=\"tip\" title=\"Available with no API key\">Call this endpoint keyless - no API key, no signup. Prefix the path with `/public-api`: `https://pro-api.coinmarketcap.com/public-api/v1/altcoin-season-index/latest`. See the [Keyless Public API](https://coinmarketcap.com/api/documentation/pro-api-reference/keyless-public-api) for the full list, rate limits, and examples.</Callout>\n\n**Cache / Update frequency:** Every 15 minutes.\n**Plan credit use:** 1 API call credit per request.",
+        "description": "Returns the latest Altcoin Season Index snapshot with yearly high/low statistics. Index scale 0-100; values above 75 suggest altcoin season, below 25 suggest Bitcoin season.\n\n  **This endpoint is available on the following [API plans](https://coinmarketcap.com/api/pricing/):**\n  - Basic\n  - Builder\n  - Startup\n  - Growth\n  - Professional\n  - Enterprise\n\n<Callout type=\"tip\" title=\"Available with no API key\">\n\nCall this endpoint keyless - no API key, no signup. Prefix the path with `/public-api`: `https://pro-api.coinmarketcap.com/public-api/v1/altcoin-season-index/latest`. See the [Keyless Public API](https://coinmarketcap.com/api/documentation/pro-api-reference/keyless-public-api) for the full list, rate limits, and examples.\n\n</Callout>\n\n**Cache / Update frequency:** Every 15 minutes.\n**Plan credit use:** 1 API call credit per request.",
         "tags": [
           "Global Metrics"
         ],
@@ -3683,7 +4001,7 @@
         "summary": "Altcoin Season Index Historical",
         "operationId": "getV1AltcoinSeasonIndexHistorical",
         "x-keyless": true,
-        "description": "Returns historical Altcoin Season Index data for a specified timeframe (7d, 30d, or 90d). Data points are sorted by timestamp (oldest first).\n\n  **This endpoint is available on the following [API plans](https://coinmarketcap.com/api/pricing/):**\n  - Basic\n  - Builder\n  - Startup\n  - Growth\n  - Professional\n  - Enterprise\n\n<Callout type=\"tip\" title=\"Available with no API key\">Call this endpoint keyless - no API key, no signup. Prefix the path with `/public-api`: `https://pro-api.coinmarketcap.com/public-api/v1/altcoin-season-index/historical`. See the [Keyless Public API](https://coinmarketcap.com/api/documentation/pro-api-reference/keyless-public-api) for the full list, rate limits, and examples.</Callout>\n\n**Cache / Update frequency:** Every 15 minutes.\n**Plan credit use:** 1 API call credit per request.",
+        "description": "Returns historical Altcoin Season Index data for a specified timeframe (7d, 30d, or 90d). Data points are sorted by timestamp (oldest first).\n\n  **This endpoint is available on the following [API plans](https://coinmarketcap.com/api/pricing/):**\n  - Basic\n  - Builder\n  - Startup\n  - Growth\n  - Professional\n  - Enterprise\n\n<Callout type=\"tip\" title=\"Available with no API key\">\n\nCall this endpoint keyless - no API key, no signup. Prefix the path with `/public-api`: `https://pro-api.coinmarketcap.com/public-api/v1/altcoin-season-index/historical`. See the [Keyless Public API](https://coinmarketcap.com/api/documentation/pro-api-reference/keyless-public-api) for the full list, rate limits, and examples.\n\n</Callout>\n\n**Cache / Update frequency:** Every 15 minutes.\n**Plan credit use:** 1 API call credit per request.",
         "parameters": [
           {
             "name": "timeframe",
@@ -3777,6 +4095,334 @@
   ],
   "components": {
     "schemas": {
+      "Liquidation_Map_Cryptocurrency_List_-_Results_object": {
+        "type": "object",
+        "description": "Results of your query returned as an object.",
+        "example": {
+          "cryptocurrencies": [
+            {
+              "symbol": "BTC",
+              "methods": [
+                {
+                  "method": "exact",
+                  "num_market_pairs": 1,
+                  "first_historical_data": "2026-08-25T15:50:34.815Z"
+                }
+              ],
+              "crypto_id": 1,
+              "crypto_name": "Bitcoin",
+              "crypto_slug": "bitcoin",
+              "cmc_rank": 1,
+              "num_market_pairs": 1,
+              "first_historical_data": "2026-08-25T15:50:34.815Z"
+            },
+            {
+              "symbol": "ETH",
+              "methods": [
+                {
+                  "method": "exact",
+                  "num_market_pairs": 1,
+                  "first_historical_data": "2026-08-25T15:50:35.058Z"
+                }
+              ],
+              "crypto_id": 1027,
+              "crypto_name": "Ethereum",
+              "crypto_slug": "ethereum",
+              "cmc_rank": 2,
+              "num_market_pairs": 1,
+              "first_historical_data": "2026-08-25T15:50:35.058Z"
+            }
+          ],
+          "total_size": 178,
+          "has_more": true
+        },
+        "properties": {
+          "cryptocurrencies": {
+            "type": "array",
+            "description": "One object per cryptocurrency, sorted by `cmc_rank`. Unranked coins come last, sorted by `crypto_id`.",
+            "items": {
+              "type": "object",
+              "properties": {
+                "symbol": {
+                  "type": "string",
+                  "description": "Cryptocurrency symbol.",
+                  "example": "BTC"
+                },
+                "methods": {
+                  "type": "array",
+                  "description": "One entry per method the coin has.",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "method": {
+                        "type": "string",
+                        "description": "Where the levels come from. `exact` is Hyperliquid.",
+                        "example": "exact"
+                      },
+                      "num_market_pairs": {
+                        "type": "integer",
+                        "description": "Number of markets of the coin with this method."
+                      },
+                      "first_historical_data": {
+                        "type": "string",
+                        "description": "Time of the coin's first snapshot with this method.",
+                        "format": "date-time"
+                      }
+                    }
+                  }
+                },
+                "crypto_id": {
+                  "type": "integer",
+                  "description": "CoinMarketCap cryptocurrency ID.",
+                  "example": 1
+                },
+                "crypto_name": {
+                  "type": "string",
+                  "description": "Cryptocurrency name.",
+                  "example": "Bitcoin"
+                },
+                "crypto_slug": {
+                  "type": "string",
+                  "description": "Cryptocurrency slug.",
+                  "example": "bitcoin"
+                },
+                "cmc_rank": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ],
+                  "description": "The coin's CoinMarketCap market-cap rank. `null` when the coin is unranked."
+                },
+                "num_market_pairs": {
+                  "type": "integer",
+                  "description": "Number of markets of the coin across the returned methods."
+                },
+                "first_historical_data": {
+                  "type": "string",
+                  "description": "The earliest `first_historical_data` among the returned methods.",
+                  "format": "date-time"
+                }
+              }
+            }
+          },
+          "total_size": {
+            "type": "integer",
+            "description": "Total number of matching cryptocurrencies across all pages.",
+            "example": 178
+          },
+          "has_more": {
+            "type": "boolean",
+            "description": "`true` if more records exist beyond this page, else `false`.",
+            "example": true
+          }
+        }
+      },
+      "Liquidation_Map_Cryptocurrency_List_-_Response_Model": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/Liquidation_Map_Cryptocurrency_List_-_Results_object"
+          },
+          "status": {
+            "$ref": "#/components/schemas/API_Status_Object"
+          }
+        },
+        "required": [
+          "data"
+        ]
+      },
+      "Liquidation_Map_Market_Pairs_List_-_Results_object": {
+        "type": "object",
+        "description": "Results of your query returned as an object.",
+        "example": {
+          "market_pairs": [
+            {
+              "category": "perpetual",
+              "method": "exact",
+              "exchange": {
+                "exchange_id": 8112,
+                "exchange_name": "Hyperliquid",
+                "exchange_slug": "hyperliquid"
+              },
+              "market_id": 1351165,
+              "market_pair": "BTC/USDC",
+              "market_pair_base": {
+                "currency_id": 1,
+                "currency_symbol": "BTC",
+                "exchange_symbol": "BTC",
+                "currency_type": "cryptocurrency"
+              },
+              "market_pair_quote": {
+                "currency_id": 3408,
+                "currency_symbol": "USDC",
+                "exchange_symbol": "USDC",
+                "currency_type": "cryptocurrency"
+              },
+              "first_historical_data": "2026-08-25T15:50:34.778Z"
+            },
+            {
+              "category": "perpetual",
+              "method": "exact",
+              "exchange": {
+                "exchange_id": 8112,
+                "exchange_name": "Hyperliquid",
+                "exchange_slug": "hyperliquid"
+              },
+              "market_id": 1351282,
+              "market_pair": "ETH/USDC",
+              "market_pair_base": {
+                "currency_id": 1027,
+                "currency_symbol": "ETH",
+                "exchange_symbol": "ETH",
+                "currency_type": "cryptocurrency"
+              },
+              "market_pair_quote": {
+                "currency_id": 3408,
+                "currency_symbol": "USDC",
+                "exchange_symbol": "USDC",
+                "currency_type": "cryptocurrency"
+              },
+              "first_historical_data": "2026-08-25T15:50:34.101Z"
+            }
+          ],
+          "total_size": 177,
+          "has_more": true
+        },
+        "properties": {
+          "market_pairs": {
+            "type": "array",
+            "description": "One object per market.",
+            "items": {
+              "type": "object",
+              "properties": {
+                "category": {
+                  "type": "string",
+                  "description": "Type of derivatives market.",
+                  "enum": [
+                    "perpetual",
+                    "futures"
+                  ]
+                },
+                "method": {
+                  "type": "string",
+                  "description": "Where the levels come from. `exact` is Hyperliquid.",
+                  "example": "exact"
+                },
+                "exchange": {
+                  "type": "object",
+                  "description": "The exchange the market trades on.",
+                  "properties": {
+                    "exchange_id": {
+                      "type": "integer",
+                      "description": "CoinMarketCap exchange ID.",
+                      "example": 8112
+                    },
+                    "exchange_name": {
+                      "type": "string",
+                      "description": "Exchange name.",
+                      "example": "Hyperliquid"
+                    },
+                    "exchange_slug": {
+                      "type": "string",
+                      "description": "Exchange slug.",
+                      "example": "hyperliquid"
+                    }
+                  }
+                },
+                "market_id": {
+                  "type": "integer",
+                  "description": "CoinMarketCap market ID.",
+                  "example": 1351165
+                },
+                "market_pair": {
+                  "type": "string",
+                  "description": "Name of the market pair.",
+                  "example": "BTC/USDC"
+                },
+                "market_pair_base": {
+                  "type": "object",
+                  "description": "The base currency of the market.",
+                  "properties": {
+                    "currency_id": {
+                      "type": "integer",
+                      "description": "CoinMarketCap ID of the currency."
+                    },
+                    "currency_symbol": {
+                      "type": "string",
+                      "description": "CoinMarketCap symbol of the currency."
+                    },
+                    "exchange_symbol": {
+                      "type": "string",
+                      "description": "Symbol of the currency on the exchange."
+                    },
+                    "currency_type": {
+                      "type": "string",
+                      "description": "Type of the currency.",
+                      "enum": [
+                        "cryptocurrency",
+                        "fiat"
+                      ]
+                    }
+                  }
+                },
+                "market_pair_quote": {
+                  "type": "object",
+                  "description": "The quote currency of the market.",
+                  "properties": {
+                    "currency_id": {
+                      "type": "integer",
+                      "description": "CoinMarketCap ID of the currency."
+                    },
+                    "currency_symbol": {
+                      "type": "string",
+                      "description": "CoinMarketCap symbol of the currency."
+                    },
+                    "exchange_symbol": {
+                      "type": "string",
+                      "description": "Symbol of the currency on the exchange."
+                    },
+                    "currency_type": {
+                      "type": "string",
+                      "description": "Type of the currency.",
+                      "enum": [
+                        "cryptocurrency",
+                        "fiat"
+                      ]
+                    }
+                  }
+                },
+                "first_historical_data": {
+                  "type": "string",
+                  "description": "Time of the market's first snapshot.",
+                  "format": "date-time"
+                }
+              }
+            }
+          },
+          "total_size": {
+            "type": "integer",
+            "description": "Total number of matching markets across all pages."
+          },
+          "has_more": {
+            "type": "boolean",
+            "description": "`true` if more records exist beyond this page, else `false`."
+          }
+        }
+      },
+      "Liquidation_Map_Market_Pairs_List_-_Response_Model": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/Liquidation_Map_Market_Pairs_List_-_Results_object"
+          },
+          "status": {
+            "$ref": "#/components/schemas/API_Status_Object"
+          }
+        },
+        "required": [
+          "data"
+        ]
+      },
       "V1_DEX_Platform_List_-_Response_Model": {
         "type": "object",
         "properties": {
@@ -4296,7 +4942,7 @@
           },
           "token_address": {
             "type": "string",
-            "description": "The token address on the parent platform cryptocurrency.",
+            "description": "The token address on the parent platform cryptocurrency. Not returned when the coin has no token address on this platform, for example for Bitcoin.",
             "example": "0xe41d2489571d322189246dafa5ebde1f4699f498"
           }
         },
@@ -4304,8 +4950,7 @@
           "id",
           "name",
           "symbol",
-          "slug",
-          "token_address"
+          "slug"
         ]
       },
       "self_reported_tags": {
@@ -7051,7 +7696,7 @@
               "string",
               "null"
             ],
-            "description": "Optional notice about API key information.",
+            "description": "A message about your API key or the request, for example a warning that needs your attention. Usually missing, `null` or empty.",
             "example": ""
           },
           "total_count": {
@@ -7095,7 +7740,7 @@
           "error_message": {
             "type": "string",
             "description": "An error message to go along with the error code.",
-            "example": "API key missing."
+            "example": "API key missing. Send your key in the X-CMC_PRO_API_KEY header. To get a free API key, go to https://coinmarketcap.com/api/pricing/ and click 'Get Your Free API Key'."
           },
           "elapsed": {
             "type": "integer",
@@ -8800,6 +9445,10 @@
             "type": "integer",
             "description": "Number of new cryptocurrencies and DEX tokens tracked so far today (UTC)."
           },
+          "today_change_percent": {
+            "type": "number",
+            "description": "Percentage change in the number of tracked cryptocurrencies and DEX tokens from yesterday to today (UTC). `0.5` means 0.5%."
+          },
           "past_24h_incremental_crypto_number": {
             "type": "integer",
             "description": "Number of new cryptocurrencies and DEX tokens tracked in the past 24 hours."
@@ -8983,6 +9632,7 @@
       "tags": [
         "Cryptocurrency",
         "Exchange",
+        "Derivatives",
         "Global Metrics",
         "CMC Index"
       ]
